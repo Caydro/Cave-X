@@ -565,6 +565,8 @@ class _CartScreenState extends State<CartScreen> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.surfaceElevated,
                     foregroundColor: AppColors.primaryCyan,
+                    minimumSize: const Size(80, 42),
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
                     side: const BorderSide(color: AppColors.borderSubtle),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                   ),
@@ -837,7 +839,10 @@ class _CartScreenState extends State<CartScreen> {
               Navigator.pop(dialogCtx);
               context.read<CartCubit>().clearCart();
             },
-            style: ElevatedButton.styleFrom(backgroundColor: AppColors.stateError),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.stateError,
+              minimumSize: const Size(80, 36),
+            ),
             child: const Text('Clear All'),
           ),
         ],

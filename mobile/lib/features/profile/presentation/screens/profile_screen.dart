@@ -45,6 +45,7 @@ class ProfileScreen extends StatelessWidget {
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.stateError,
                 foregroundColor: Colors.white,
+                minimumSize: const Size(80, 36),
               ),
               child: const Text('Delete Permanently'),
             ),

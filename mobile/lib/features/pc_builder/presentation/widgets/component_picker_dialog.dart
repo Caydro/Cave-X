@@ -252,6 +252,7 @@ class _ComponentPickerDialogState extends State<ComponentPickerDialog> {
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: AppColors.primaryCyan,
                                     foregroundColor: AppColors.surfaceBase,
+                                    minimumSize: const Size(72, 36),
                                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(8),
