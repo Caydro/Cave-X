@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/cyber_snackbar.dart';
 import '../../../cart/presentation/cubit/cart_cubit.dart';
 import '../../domain/entities/product_entity.dart';
 import '../cubit/catalog_cubit.dart';
@@ -447,17 +448,10 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                         productId: product.id,
                         quantity: _quantity,
                       );
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text('Added $_quantity x ${product.name} to Cart'),
-                          backgroundColor: AppColors.surfaceElevated,
-                          behavior: SnackBarBehavior.floating,
-                          action: SnackBarAction(
-                            label: 'View Cart',
-                            textColor: AppColors.primaryCyan,
-                            onPressed: () => context.go('/cart'),
-                          ),
-                        ),
+                      CyberSnackBar.showSuccess(
+                        context: context,
+                        title: 'Added to Cart',
+                        subtitle: '$_quantity x ${product.name}',
                       );
                     },
                     style: ElevatedButton.styleFrom(

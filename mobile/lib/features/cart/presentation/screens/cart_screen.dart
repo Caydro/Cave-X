@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/cyber_snackbar.dart';
 import '../../domain/entities/cart_entity.dart';
 import '../../domain/entities/cart_item_entity.dart';
 import '../cubit/cart_cubit.dart';
@@ -39,21 +40,16 @@ class _CartScreenState extends State<CartScreen> {
       body: BlocConsumer<CartCubit, CartState>(
         listener: (context, state) {
           if (state is CartLoaded && state.message != null) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(state.message!),
-                backgroundColor: AppColors.surfaceElevated,
-                behavior: SnackBarBehavior.floating,
-                duration: const Duration(seconds: 2),
-              ),
+            CyberSnackBar.showSuccess(
+              context: context,
+              title: state.message!,
+              actionLabel: 'OK',
+              onAction: () {},
             );
           } else if (state is CartError) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(state.message),
-                backgroundColor: AppColors.stateError,
-                behavior: SnackBarBehavior.floating,
-              ),
+            CyberSnackBar.showError(
+              context: context,
+              message: state.message,
             );
           }
         },

@@ -43,7 +43,13 @@ class CartRemoteDataSourceImpl implements CartRemoteDataSource {
   @override
   Future<CartModel> getCart() async {
     await _ensureGuestId();
-    final response = await client.get('/v1/cart');
+    final guestId = await secureStorage.getGuestId();
+    final response = await client.get(
+      '/cart',
+      queryParameters: {
+        if (guestId != null && guestId.isNotEmpty) 'guest_id': guestId,
+      },
+    );
     final data = response.data as Map<String, dynamic>;
     return CartModel.fromJson(data['data'] as Map<String, dynamic>);
   }
@@ -55,12 +61,14 @@ class CartRemoteDataSourceImpl implements CartRemoteDataSource {
     required int quantity,
   }) async {
     await _ensureGuestId();
+    final guestId = await secureStorage.getGuestId();
     final response = await client.post(
-      '/v1/cart/items',
+      '/cart/items',
       data: {
         'product_id': productId,
         if (variantId != null) 'variant_id': variantId,
         'quantity': quantity,
+        if (guestId != null && guestId.isNotEmpty) 'guest_id': guestId,
       },
     );
     final data = response.data as Map<String, dynamic>;
@@ -72,9 +80,13 @@ class CartRemoteDataSourceImpl implements CartRemoteDataSource {
     required int itemId,
     required int quantity,
   }) async {
+    final guestId = await secureStorage.getGuestId();
     final response = await client.patch(
-      '/v1/cart/items/$itemId',
-      data: {'quantity': quantity},
+      '/cart/items/$itemId',
+      data: {
+        'quantity': quantity,
+        if (guestId != null && guestId.isNotEmpty) 'guest_id': guestId,
+      },
     );
     final data = response.data as Map<String, dynamic>;
     return CartModel.fromJson(data['data'] as Map<String, dynamic>);
@@ -82,14 +94,26 @@ class CartRemoteDataSourceImpl implements CartRemoteDataSource {
 
   @override
   Future<CartModel> removeItem({required int itemId}) async {
-    final response = await client.delete('/v1/cart/items/$itemId');
+    final guestId = await secureStorage.getGuestId();
+    final response = await client.delete(
+      '/cart/items/$itemId',
+      queryParameters: {
+        if (guestId != null && guestId.isNotEmpty) 'guest_id': guestId,
+      },
+    );
     final data = response.data as Map<String, dynamic>;
     return CartModel.fromJson(data['data'] as Map<String, dynamic>);
   }
 
   @override
   Future<CartModel> clearCart() async {
-    final response = await client.delete('/v1/cart');
+    final guestId = await secureStorage.getGuestId();
+    final response = await client.delete(
+      '/cart',
+      queryParameters: {
+        if (guestId != null && guestId.isNotEmpty) 'guest_id': guestId,
+      },
+    );
     final data = response.data as Map<String, dynamic>;
     return CartModel.fromJson(data['data'] as Map<String, dynamic>);
   }
@@ -97,7 +121,7 @@ class CartRemoteDataSourceImpl implements CartRemoteDataSource {
   @override
   Future<CartModel> mergeGuestCart(String guestId) async {
     final response = await client.post(
-      '/v1/cart/merge',
+      '/cart/merge',
       data: {'guest_id': guestId},
     );
     final data = response.data as Map<String, dynamic>;

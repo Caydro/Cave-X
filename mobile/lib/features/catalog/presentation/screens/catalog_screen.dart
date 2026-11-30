@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/di/injection.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/cyber_snackbar.dart';
+import '../../../cart/presentation/cubit/cart_cubit.dart';
 import '../cubit/catalog_cubit.dart';
 import '../cubit/catalog_state.dart';
 import '../widgets/product_card.dart';
@@ -220,11 +222,11 @@ class _CatalogScreenState extends State<CatalogScreen> {
                             product: product,
                             onTap: () => context.push('/product/${product.slug}'),
                             onAddToCart: () {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Text('Added ${product.name} to Cart'),
-                                  backgroundColor: AppColors.stateSuccess,
-                                ),
+                              context.read<CartCubit>().addToCart(productId: product.id, quantity: 1);
+                              CyberSnackBar.showSuccess(
+                                context: context,
+                                title: 'Added to Cart',
+                                subtitle: product.name,
                               );
                             },
                           );

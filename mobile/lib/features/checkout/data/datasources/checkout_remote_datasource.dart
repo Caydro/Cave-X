@@ -39,14 +39,14 @@ class CheckoutRemoteDataSourceImpl implements CheckoutRemoteDataSource {
 
   @override
   Future<CheckoutSummaryModel> getCheckoutSummary() async {
-    final response = await client.get('/v1/checkout/summary');
+    final response = await client.get('/checkout/summary');
     final data = response.data as Map<String, dynamic>;
     return CheckoutSummaryModel.fromJson(data['data'] as Map<String, dynamic>);
   }
 
   @override
   Future<List<AddressModel>> getAddresses() async {
-    final response = await client.get('/v1/addresses');
+    final response = await client.get('/addresses');
     final data = response.data as Map<String, dynamic>;
     final list = data['data'] as List<dynamic>? ?? [];
     return list.map((a) => AddressModel.fromJson(a as Map<String, dynamic>)).toList();
@@ -66,7 +66,7 @@ class CheckoutRemoteDataSourceImpl implements CheckoutRemoteDataSource {
     bool isDefault = false,
   }) async {
     final response = await client.post(
-      '/v1/addresses',
+      '/addresses',
       data: {
         'recipient_name': recipientName,
         'phone': phone,
@@ -86,12 +86,12 @@ class CheckoutRemoteDataSourceImpl implements CheckoutRemoteDataSource {
 
   @override
   Future<void> setDefaultAddress(int addressId) async {
-    await client.patch('/v1/addresses/$addressId/default');
+    await client.patch('/addresses/$addressId/default');
   }
 
   @override
   Future<void> deleteAddress(int addressId) async {
-    await client.delete('/v1/addresses/$addressId');
+    await client.delete('/addresses/$addressId');
   }
 
   @override
@@ -104,7 +104,7 @@ class CheckoutRemoteDataSourceImpl implements CheckoutRemoteDataSource {
     String? idempotencyKey,
   }) async {
     final response = await client.post(
-      '/v1/checkout/process',
+      '/checkout/process',
       data: {
         'address_id': addressId,
         'delivery_method': deliveryMethod,
@@ -120,7 +120,7 @@ class CheckoutRemoteDataSourceImpl implements CheckoutRemoteDataSource {
 
   @override
   Future<List<OrderModel>> getOrders() async {
-    final response = await client.get('/v1/orders');
+    final response = await client.get('/orders');
     final data = response.data as Map<String, dynamic>;
     final list = data['data'] as List<dynamic>? ?? [];
     return list.map((o) => OrderModel.fromJson(o as Map<String, dynamic>)).toList();
@@ -128,7 +128,7 @@ class CheckoutRemoteDataSourceImpl implements CheckoutRemoteDataSource {
 
   @override
   Future<OrderModel> getOrderDetail(String identifier) async {
-    final response = await client.get('/v1/orders/$identifier');
+    final response = await client.get('/orders/$identifier');
     final data = response.data as Map<String, dynamic>;
     return OrderModel.fromJson(data['data'] as Map<String, dynamic>);
   }

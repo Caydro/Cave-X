@@ -13,10 +13,13 @@ class ApiClient {
     Dio? customDio,
     String? baseUrl,
   }) {
+    final rawBaseUrl = baseUrl ?? AppConfig.instance.apiBaseUrl;
+    final normalizedBaseUrl = rawBaseUrl.endsWith('/') ? rawBaseUrl : '$rawBaseUrl/';
+
     dio = customDio ??
         Dio(
           BaseOptions(
-            baseUrl: baseUrl ?? AppConfig.instance.apiBaseUrl,
+            baseUrl: normalizedBaseUrl,
             connectTimeout: const Duration(seconds: 15),
             receiveTimeout: const Duration(seconds: 15),
             sendTimeout: const Duration(seconds: 15),
@@ -99,12 +102,28 @@ class ApiClient {
     );
   }
 
+  String _normalizePath(String path) {
+    var p = path.trim();
+    if (p.startsWith('/api/v1/')) {
+      p = p.substring(8);
+    } else if (p.startsWith('api/v1/')) {
+      p = p.substring(7);
+    } else if (p.startsWith('/v1/')) {
+      p = p.substring(4);
+    } else if (p.startsWith('v1/')) {
+      p = p.substring(3);
+    } else if (p.startsWith('/')) {
+      p = p.substring(1);
+    }
+    return p;
+  }
+
   Future<Response<T>> get<T>(
     String path, {
     Map<String, dynamic>? queryParameters,
     Options? options,
   }) async {
-    return await dio.get<T>(path, queryParameters: queryParameters, options: options);
+    return await dio.get<T>(_normalizePath(path), queryParameters: queryParameters, options: options);
   }
 
   Future<Response<T>> post<T>(
@@ -122,7 +141,7 @@ class ApiClient {
       };
     }
 
-    return await dio.post<T>(path, data: data, queryParameters: queryParameters, options: effectiveOptions);
+    return await dio.post<T>(_normalizePath(path), data: data, queryParameters: queryParameters, options: effectiveOptions);
   }
 
   Future<Response<T>> put<T>(
@@ -131,7 +150,7 @@ class ApiClient {
     Map<String, dynamic>? queryParameters,
     Options? options,
   }) async {
-    return await dio.put<T>(path, data: data, queryParameters: queryParameters, options: options);
+    return await dio.put<T>(_normalizePath(path), data: data, queryParameters: queryParameters, options: options);
   }
 
   Future<Response<T>> patch<T>(
@@ -140,7 +159,7 @@ class ApiClient {
     Map<String, dynamic>? queryParameters,
     Options? options,
   }) async {
-    return await dio.patch<T>(path, data: data, queryParameters: queryParameters, options: options);
+    return await dio.patch<T>(_normalizePath(path), data: data, queryParameters: queryParameters, options: options);
   }
 
   Future<Response<T>> delete<T>(
@@ -149,6 +168,6 @@ class ApiClient {
     Map<String, dynamic>? queryParameters,
     Options? options,
   }) async {
-    return await dio.delete<T>(path, data: data, queryParameters: queryParameters, options: options);
+    return await dio.delete<T>(_normalizePath(path), data: data, queryParameters: queryParameters, options: options);
   }
 }

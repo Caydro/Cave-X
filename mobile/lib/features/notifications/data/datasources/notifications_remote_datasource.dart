@@ -14,7 +14,7 @@ class NotificationsRemoteDataSourceImpl implements NotificationsRemoteDataSource
 
   @override
   Future<({List<AppNotificationModel> notifications, int unreadCount})> getNotifications() async {
-    final response = await client.get('/v1/notifications');
+    final response = await client.get('/notifications');
     final data = response.data as Map<String, dynamic>;
     final list = data['data'] as List<dynamic>? ?? [];
     final unreadCount = data['meta']?['unread_count'] as int? ?? 0;
@@ -28,13 +28,13 @@ class NotificationsRemoteDataSourceImpl implements NotificationsRemoteDataSource
 
   @override
   Future<int> markAsRead(String id) async {
-    final response = await client.patch('/v1/notifications/$id/read');
+    final response = await client.patch('/notifications/$id/read');
     final data = response.data as Map<String, dynamic>;
     return data['data']?['unread_count'] as int? ?? 0;
   }
 
   @override
   Future<void> markAllAsRead() async {
-    await client.patch('/v1/notifications/read-all');
+    await client.patch('/notifications/read-all');
   }
 }
