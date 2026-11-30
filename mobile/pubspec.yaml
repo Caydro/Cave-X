@@ -29,6 +29,7 @@ dependencies:
   # Internationalization & Fonts
   intl: any
   google_fonts: ^6.2.1
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:

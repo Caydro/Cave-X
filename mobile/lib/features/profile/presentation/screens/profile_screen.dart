@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import 'package:cave_x/core/theme/app_colors.dart';
 import 'package:cave_x/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:cave_x/features/auth/presentation/cubit/auth_state.dart';
+import '../widgets/edit_profile_dialog.dart';
+import '../widgets/security_password_dialog.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -137,6 +139,18 @@ class ProfileScreen extends StatelessWidget {
                                 ],
                               ),
                             ),
+                            IconButton(
+                              icon: const Icon(Icons.edit_outlined, color: AppColors.primaryCyan, size: 20),
+                              tooltip: 'Edit Profile',
+                              onPressed: () {
+                                showModalBottomSheet(
+                                  context: context,
+                                  isScrollControlled: true,
+                                  backgroundColor: Colors.transparent,
+                                  builder: (_) => EditProfileDialog(user: user),
+                                );
+                              },
+                            ),
                           ],
                         ),
                         const SizedBox(height: 14),
@@ -219,20 +233,27 @@ class ProfileScreen extends StatelessWidget {
                   _buildMenuItem(
                     icon: Icons.location_on_outlined,
                     title: 'Shipping Addresses',
-                    subtitle: 'Saved delivery locations across Egypt',
-                    onTap: () {},
+                    subtitle: 'Saved delivery locations across Egypt & GPS pinpointing',
+                    onTap: () => context.push('/addresses'),
                   ),
                   _buildMenuItem(
-                    icon: Icons.favorite_border,
+                    icon: Icons.memory_outlined,
                     title: 'Saved Rig Builds',
                     subtitle: 'Custom PC builder configurations and bookmarks',
-                    onTap: () {},
+                    onTap: () => context.push('/saved-builds'),
                   ),
                   _buildMenuItem(
                     icon: Icons.security_outlined,
                     title: 'Security & Password',
-                    subtitle: 'Change password and manage 2FA',
-                    onTap: () {},
+                    subtitle: 'Change password and manage 2FA security',
+                    onTap: () {
+                      showModalBottomSheet(
+                        context: context,
+                        isScrollControlled: true,
+                        backgroundColor: Colors.transparent,
+                        builder: (_) => SecurityPasswordDialog(user: user),
+                      );
+                    },
                   ),
 
                   const SizedBox(height: 24),

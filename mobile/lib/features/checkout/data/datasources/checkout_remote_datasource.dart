@@ -16,7 +16,24 @@ abstract class CheckoutRemoteDataSource {
     required String city,
     required String stateGovernorate,
     String? postalCode,
+    double? latitude,
+    double? longitude,
     bool isDefault = false,
+  });
+  Future<AddressModel> updateAddress({
+    required int addressId,
+    required String recipientName,
+    required String phone,
+    required String streetAddress,
+    String? buildingNo,
+    String? floorNo,
+    String? apartmentNo,
+    required String city,
+    required String stateGovernorate,
+    String? postalCode,
+    double? latitude,
+    double? longitude,
+    bool? isDefault,
   });
   Future<void> setDefaultAddress(int addressId);
   Future<void> deleteAddress(int addressId);
@@ -63,6 +80,8 @@ class CheckoutRemoteDataSourceImpl implements CheckoutRemoteDataSource {
     required String city,
     required String stateGovernorate,
     String? postalCode,
+    double? latitude,
+    double? longitude,
     bool isDefault = false,
   }) async {
     final response = await client.post(
@@ -77,7 +96,46 @@ class CheckoutRemoteDataSourceImpl implements CheckoutRemoteDataSource {
         'city': city,
         'state_governorate': stateGovernorate,
         if (postalCode != null) 'postal_code': postalCode,
+        if (latitude != null) 'latitude': latitude,
+        if (longitude != null) 'longitude': longitude,
         'is_default': isDefault,
+      },
+    );
+    final data = response.data as Map<String, dynamic>;
+    return AddressModel.fromJson(data['data'] as Map<String, dynamic>);
+  }
+
+  @override
+  Future<AddressModel> updateAddress({
+    required int addressId,
+    required String recipientName,
+    required String phone,
+    required String streetAddress,
+    String? buildingNo,
+    String? floorNo,
+    String? apartmentNo,
+    required String city,
+    required String stateGovernorate,
+    String? postalCode,
+    double? latitude,
+    double? longitude,
+    bool? isDefault,
+  }) async {
+    final response = await client.put(
+      '/addresses/$addressId',
+      data: {
+        'recipient_name': recipientName,
+        'phone': phone,
+        'street_address': streetAddress,
+        if (buildingNo != null) 'building_no': buildingNo,
+        if (floorNo != null) 'floor_no': floorNo,
+        if (apartmentNo != null) 'apartment_no': apartmentNo,
+        'city': city,
+        'state_governorate': stateGovernorate,
+        if (postalCode != null) 'postal_code': postalCode,
+        if (latitude != null) 'latitude': latitude,
+        if (longitude != null) 'longitude': longitude,
+        if (isDefault != null) 'is_default': isDefault,
       },
     );
     final data = response.data as Map<String, dynamic>;

@@ -268,6 +268,69 @@ class AuthController extends Controller
     }
 
     /**
+     * Update Authenticated User Profile (Name, Email, Phone).
+     */
+    public function updateProfile(Request $request): JsonResponse
+    {
+        $user = $request->user();
+
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:150'],
+            'email' => ['required', 'string', 'email', 'max:150', 'unique:users,email,'.$user->id],
+            'phone' => ['nullable', 'string', 'max:25', 'unique:users,phone,'.$user->id],
+        ]);
+
+        $user->update([
+            'name' => $validated['name'],
+            'email' => strtolower($validated['email']),
+            'phone' => $validated['phone'] ?? $user->phone,
+        ]);
+
+        return ApiResponse::success(
+            data: [
+                'user' => [
+                    'id' => $user->id,
+                    'name' => $user->name,
+                    'email' => $user->email,
+                    'phone' => $user->phone,
+                    'status' => $user->status,
+                    'is_phone_verified' => $user->phone_verified_at !== null,
+                    'roles' => $user->getRoleNames(),
+                    'created_at' => $user->created_at?->toISOString(),
+                ],
+            ],
+            message: 'Profile updated successfully.'
+        );
+    }
+
+    /**
+     * Change Password for Authenticated User.
+     */
+    public function updatePassword(Request $request): JsonResponse
+    {
+        $user = $request->user();
+
+        $validated = $request->validate([
+            'current_password' => ['required', 'string'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ]);
+
+        if (! Hash::check($validated['current_password'], $user->password)) {
+            throw ValidationException::withMessages([
+                'current_password' => ['The provided current password does not match your account password.'],
+            ]);
+        }
+
+        $user->update([
+            'password' => Hash::make($validated['password']),
+        ]);
+
+        return ApiResponse::success(
+            message: 'Password updated successfully.'
+        );
+    }
+
+    /**
      * User Logout (Revoke current token).
      */
     public function logout(Request $request): JsonResponse

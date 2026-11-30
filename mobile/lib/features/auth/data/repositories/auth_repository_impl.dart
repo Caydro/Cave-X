@@ -142,6 +142,45 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  Future<UserEntity> updateProfile({
+    required String name,
+    required String email,
+    required String phone,
+  }) async {
+    try {
+      final user = await remoteDataSource.updateProfile(
+        name: name,
+        email: email,
+        phone: phone,
+      );
+      return user;
+    } on ServerException catch (e) {
+      throw ServerFailure(e.message, e.statusCode);
+    } catch (e) {
+      throw ServerFailure(e.toString());
+    }
+  }
+
+  @override
+  Future<void> updatePassword({
+    required String currentPassword,
+    required String newPassword,
+    required String newPasswordConfirmation,
+  }) async {
+    try {
+      await remoteDataSource.updatePassword(
+        currentPassword: currentPassword,
+        newPassword: newPassword,
+        newPasswordConfirmation: newPasswordConfirmation,
+      );
+    } on ServerException catch (e) {
+      throw ServerFailure(e.message, e.statusCode);
+    } catch (e) {
+      throw ServerFailure(e.toString());
+    }
+  }
+
+  @override
   Future<void> logout() async {
     try {
       await remoteDataSource.logout();

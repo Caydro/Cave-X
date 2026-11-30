@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/di/injection.dart';
 import '../../features/auth/presentation/screens/forgot_password_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/otp_verification_screen.dart';
@@ -9,6 +10,7 @@ import '../../features/auth/presentation/screens/register_screen.dart';
 import '../../features/cart/presentation/cubit/cart_cubit.dart';
 import '../../features/cart/presentation/cubit/cart_state.dart';
 import '../../features/cart/presentation/screens/cart_screen.dart';
+import '../../features/checkout/presentation/cubit/address_cubit.dart';
 import '../../features/checkout/presentation/screens/checkout_screen.dart';
 import '../../features/checkout/presentation/screens/order_tracking_screen.dart';
 import '../../features/checkout/presentation/screens/orders_list_screen.dart';
@@ -17,7 +19,9 @@ import '../../features/catalog/presentation/screens/catalog_screen.dart';
 import '../../features/catalog/presentation/screens/product_details_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/pc_builder/presentation/screens/pc_builder_screen.dart';
+import '../../features/profile/presentation/screens/addresses_screen.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
+import '../../features/profile/presentation/screens/saved_builds_screen.dart';
 import '../../features/splash/presentation/screens/splash_screen.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -87,6 +91,21 @@ class AppRouter {
       GoRoute(
         path: '/notifications',
         builder: (context, state) => const NotificationsScreen(),
+      ),
+
+      // Shipping Addresses Route
+      GoRoute(
+        path: '/addresses',
+        builder: (context, state) => BlocProvider(
+          create: (_) => sl<AddressCubit>(),
+          child: const AddressesScreen(),
+        ),
+      ),
+
+      // Saved Rig Builds Route
+      GoRoute(
+        path: '/saved-builds',
+        builder: (context, state) => const SavedBuildsScreen(),
       ),
 
       // App Main Shell

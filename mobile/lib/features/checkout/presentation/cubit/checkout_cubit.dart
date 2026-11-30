@@ -76,6 +76,8 @@ class CheckoutCubit extends Cubit<CheckoutState> {
     required String city,
     required String stateGovernorate,
     String? postalCode,
+    double? latitude,
+    double? longitude,
     bool isDefault = false,
   }) async {
     try {
@@ -89,6 +91,8 @@ class CheckoutCubit extends Cubit<CheckoutState> {
         city: city,
         stateGovernorate: stateGovernorate,
         postalCode: postalCode,
+        latitude: latitude,
+        longitude: longitude,
         isDefault: isDefault,
       );
 

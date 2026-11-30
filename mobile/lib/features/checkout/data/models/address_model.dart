@@ -13,6 +13,8 @@ class AddressModel extends AddressEntity {
     required super.city,
     required super.stateGovernorate,
     super.postalCode,
+    super.latitude,
+    super.longitude,
     super.isDefault = false,
   });
 
@@ -29,6 +31,8 @@ class AddressModel extends AddressEntity {
       city: json['city'] as String? ?? '',
       stateGovernorate: json['state_governorate'] as String? ?? '',
       postalCode: json['postal_code'] as String?,
+      latitude: json['latitude'] != null ? (json['latitude'] as num).toDouble() : null,
+      longitude: json['longitude'] != null ? (json['longitude'] as num).toDouble() : null,
       isDefault: json['is_default'] == true || json['is_default'] == 1,
     );
   }
@@ -44,6 +48,8 @@ class AddressModel extends AddressEntity {
       'city': city,
       'state_governorate': stateGovernorate,
       'postal_code': postalCode,
+      'latitude': latitude,
+      'longitude': longitude,
       'is_default': isDefault,
     };
   }

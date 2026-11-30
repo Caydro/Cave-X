@@ -15,6 +15,7 @@ import '../../features/cart/presentation/cubit/cart_cubit.dart';
 import '../../features/checkout/data/datasources/checkout_remote_datasource.dart';
 import '../../features/checkout/data/repositories/checkout_repository_impl.dart';
 import '../../features/checkout/domain/repositories/checkout_repository.dart';
+import '../../features/checkout/presentation/cubit/address_cubit.dart';
 import '../../features/checkout/presentation/cubit/checkout_cubit.dart';
 import '../../features/checkout/presentation/cubit/order_tracking_cubit.dart';
 import '../../features/notifications/data/datasources/notifications_remote_datasource.dart';
@@ -90,6 +91,9 @@ Future<void> initDependencies() async {
   );
   sl.registerFactory<CheckoutCubit>(
     () => CheckoutCubit(repository: sl<CheckoutRepository>()),
+  );
+  sl.registerFactory<AddressCubit>(
+    () => AddressCubit(repository: sl<CheckoutRepository>()),
   );
   sl.registerFactory<OrderTrackingCubit>(
     () => OrderTrackingCubit(repository: sl<CheckoutRepository>()),

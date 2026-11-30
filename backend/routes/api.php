@@ -78,6 +78,8 @@ Route::prefix('v1')->group(function () {
     Route::middleware('auth:sanctum')->group(function () {
         Route::prefix('auth')->group(function () {
             Route::get('/me', [AuthController::class, 'me'])->name('api.v1.auth.me');
+            Route::put('/profile', [AuthController::class, 'updateProfile'])->name('api.v1.auth.profile.update');
+            Route::put('/password', [AuthController::class, 'updatePassword'])->name('api.v1.auth.password.update');
             Route::post('/logout', [AuthController::class, 'logout'])->name('api.v1.auth.logout');
             Route::post('/logout-all', [AuthController::class, 'logoutAll'])->name('api.v1.auth.logout-all');
             Route::delete('/account', [AuthController::class, 'deleteAccount'])->name('api.v1.auth.delete-account');

@@ -36,6 +36,18 @@ abstract class AuthRepository {
 
   Future<UserEntity?> checkAuthStatus();
 
+  Future<UserEntity> updateProfile({
+    required String name,
+    required String email,
+    required String phone,
+  });
+
+  Future<void> updatePassword({
+    required String currentPassword,
+    required String newPassword,
+    required String newPasswordConfirmation,
+  });
+
   Future<void> logout();
 
   Future<void> deleteAccount();

@@ -12,6 +12,8 @@ class AddressEntity extends Equatable {
   final String city;
   final String stateGovernorate;
   final String? postalCode;
+  final double? latitude;
+  final double? longitude;
   final bool isDefault;
 
   const AddressEntity({
@@ -26,8 +28,16 @@ class AddressEntity extends Equatable {
     required this.city,
     required this.stateGovernorate,
     this.postalCode,
+    this.latitude,
+    this.longitude,
     this.isDefault = false,
   });
+
+  bool get hasCoordinates => latitude != null && longitude != null;
+
+  String get googleMapsUrl => hasCoordinates
+      ? 'https://www.google.com/maps/search/?api=1&query=$latitude,$longitude'
+      : 'https://www.google.com/maps/search/?api=1&query=${Uri.encodeComponent('$streetAddress, $city, $stateGovernorate')}';
 
   String get formattedAddress {
     final buffer = StringBuffer(streetAddress);
@@ -54,6 +64,8 @@ class AddressEntity extends Equatable {
         city,
         stateGovernorate,
         postalCode,
+        latitude,
+        longitude,
         isDefault,
       ];
 }

@@ -52,6 +52,8 @@ class _CheckoutScreenContentState extends State<_CheckoutScreenContent> {
           required city,
           required stateGovernorate,
           postalCode,
+          latitude,
+          longitude,
           isDefault = false,
         }) {
           context.read<CheckoutCubit>().addAddress(
@@ -64,6 +66,8 @@ class _CheckoutScreenContentState extends State<_CheckoutScreenContent> {
                 city: city,
                 stateGovernorate: stateGovernorate,
                 postalCode: postalCode,
+                latitude: latitude,
+                longitude: longitude,
                 isDefault: isDefault,
               );
         },

@@ -15,7 +15,24 @@ abstract class CheckoutRepository {
     required String city,
     required String stateGovernorate,
     String? postalCode,
+    double? latitude,
+    double? longitude,
     bool isDefault = false,
+  });
+  Future<AddressEntity> updateAddress({
+    required int addressId,
+    required String recipientName,
+    required String phone,
+    required String streetAddress,
+    String? buildingNo,
+    String? floorNo,
+    String? apartmentNo,
+    required String city,
+    required String stateGovernorate,
+    String? postalCode,
+    double? latitude,
+    double? longitude,
+    bool? isDefault,
   });
   Future<void> setDefaultAddress(int addressId);
   Future<void> deleteAddress(int addressId);

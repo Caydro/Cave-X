@@ -117,6 +117,66 @@ void main() {
     );
 
     blocTest<AuthCubit, AuthState>(
+      'emits [AuthLoading, Authenticated] when updateProfile succeeds',
+      build: () {
+        when(() => mockRepository.updateProfile(
+              name: 'Updated Name',
+              email: 'updated@cavex.store',
+              phone: '+201099999999',
+            )).thenAnswer((_) async => const UserEntity(
+              id: 1,
+              name: 'Updated Name',
+              email: 'updated@cavex.store',
+              phone: '+201099999999',
+              status: 'active',
+              isPhoneVerified: true,
+              roles: ['customer'],
+            ));
+        return authCubit;
+      },
+      act: (cubit) => cubit.updateProfile(
+        name: 'Updated Name',
+        email: 'updated@cavex.store',
+        phone: '+201099999999',
+      ),
+      expect: () => [
+        AuthLoading(),
+        const Authenticated(UserEntity(
+          id: 1,
+          name: 'Updated Name',
+          email: 'updated@cavex.store',
+          phone: '+201099999999',
+          status: 'active',
+          isPhoneVerified: true,
+          roles: ['customer'],
+        )),
+      ],
+    );
+
+    blocTest<AuthCubit, AuthState>(
+      'emits [AuthLoading, PasswordChangeSuccess, Authenticated] when updatePassword succeeds with authenticated user',
+      seed: () => const Authenticated(tUser),
+      build: () {
+        when(() => mockRepository.updatePassword(
+              currentPassword: 'OldPassword123',
+              newPassword: 'NewPassword123',
+              newPasswordConfirmation: 'NewPassword123',
+            )).thenAnswer((_) async {});
+        return authCubit;
+      },
+      act: (cubit) => cubit.updatePassword(
+        currentPassword: 'OldPassword123',
+        newPassword: 'NewPassword123',
+        newPasswordConfirmation: 'NewPassword123',
+      ),
+      expect: () => [
+        AuthLoading(),
+        const PasswordChangeSuccess(),
+        const Authenticated(tUser),
+      ],
+    );
+
+    blocTest<AuthCubit, AuthState>(
       'emits [AuthLoading, Unauthenticated] when deleteAccount succeeds',
       build: () {
         when(() => mockRepository.deleteAccount()).thenAnswer((_) async {});

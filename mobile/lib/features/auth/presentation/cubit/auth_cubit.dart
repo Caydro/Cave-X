@@ -142,6 +142,63 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
+  Future<void> updateProfile({
+    required String name,
+    required String email,
+    required String phone,
+  }) async {
+    final previousState = state;
+    emit(AuthLoading());
+    try {
+      final updatedUser = await repository.updateProfile(
+        name: name,
+        email: email,
+        phone: phone,
+      );
+      emit(Authenticated(updatedUser));
+    } on Failure catch (e) {
+      emit(AuthError(e.message));
+      if (previousState is Authenticated) {
+        emit(previousState);
+      }
+    } catch (e) {
+      emit(AuthError(e.toString()));
+      if (previousState is Authenticated) {
+        emit(previousState);
+      }
+    }
+  }
+
+  Future<void> updatePassword({
+    required String currentPassword,
+    required String newPassword,
+    required String newPasswordConfirmation,
+  }) async {
+    final previousState = state;
+    emit(AuthLoading());
+    try {
+      await repository.updatePassword(
+        currentPassword: currentPassword,
+        newPassword: newPassword,
+        newPasswordConfirmation: newPasswordConfirmation,
+      );
+      emit(const PasswordChangeSuccess());
+      if (previousState is Authenticated) {
+        emit(previousState);
+      }
+    } on Failure catch (e) {
+      emit(AuthError(e.message));
+      if (previousState is Authenticated) {
+        emit(previousState);
+      }
+    } catch (e) {
+      emit(AuthError(e.toString()));
+      if (previousState is Authenticated) {
+        emit(previousState);
+      }
+    }
+  }
+
   Future<void> logout() async {
     emit(AuthLoading());
     await repository.logout();

@@ -37,6 +37,18 @@ abstract class AuthRemoteDataSource {
 
   Future<UserModel> getMe();
 
+  Future<UserModel> updateProfile({
+    required String name,
+    required String email,
+    required String phone,
+  });
+
+  Future<void> updatePassword({
+    required String currentPassword,
+    required String newPassword,
+    required String newPasswordConfirmation,
+  });
+
   Future<void> logout();
 
   Future<void> deleteAccount();
@@ -157,6 +169,40 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     final response = await apiClient.get<Map<String, dynamic>>('/auth/me');
     final data = response.data?['data'] as Map<String, dynamic>;
     return UserModel.fromJson(data);
+  }
+
+  @override
+  Future<UserModel> updateProfile({
+    required String name,
+    required String email,
+    required String phone,
+  }) async {
+    final response = await apiClient.put<Map<String, dynamic>>(
+      '/auth/profile',
+      data: {
+        'name': name,
+        'email': email,
+        'phone': phone,
+      },
+    );
+    final data = response.data?['data'] as Map<String, dynamic>;
+    return UserModel.fromJson(data['user'] as Map<String, dynamic>);
+  }
+
+  @override
+  Future<void> updatePassword({
+    required String currentPassword,
+    required String newPassword,
+    required String newPasswordConfirmation,
+  }) async {
+    await apiClient.put<Map<String, dynamic>>(
+      '/auth/password',
+      data: {
+        'current_password': currentPassword,
+        'password': newPassword,
+        'password_confirmation': newPasswordConfirmation,
+      },
+    );
   }
 
   @override

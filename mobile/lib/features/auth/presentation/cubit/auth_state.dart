@@ -44,6 +44,22 @@ class OtpVerified extends AuthState {
 
 class PasswordResetSuccess extends AuthState {}
 
+class ProfileUpdateSuccess extends AuthState {
+  final UserEntity user;
+  const ProfileUpdateSuccess(this.user);
+
+  @override
+  List<Object?> get props => [user];
+}
+
+class PasswordChangeSuccess extends AuthState {
+  final String message;
+  const PasswordChangeSuccess([this.message = 'Password changed successfully']);
+
+  @override
+  List<Object?> get props => [message];
+}
+
 class AuthError extends AuthState {
   final String message;
 

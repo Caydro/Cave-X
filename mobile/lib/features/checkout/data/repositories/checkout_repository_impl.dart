@@ -30,6 +30,8 @@ class CheckoutRepositoryImpl implements CheckoutRepository {
     required String city,
     required String stateGovernorate,
     String? postalCode,
+    double? latitude,
+    double? longitude,
     bool isDefault = false,
   }) async {
     return await remoteDataSource.saveAddress(
@@ -42,6 +44,41 @@ class CheckoutRepositoryImpl implements CheckoutRepository {
       city: city,
       stateGovernorate: stateGovernorate,
       postalCode: postalCode,
+      latitude: latitude,
+      longitude: longitude,
+      isDefault: isDefault,
+    );
+  }
+
+  @override
+  Future<AddressEntity> updateAddress({
+    required int addressId,
+    required String recipientName,
+    required String phone,
+    required String streetAddress,
+    String? buildingNo,
+    String? floorNo,
+    String? apartmentNo,
+    required String city,
+    required String stateGovernorate,
+    String? postalCode,
+    double? latitude,
+    double? longitude,
+    bool? isDefault,
+  }) async {
+    return await remoteDataSource.updateAddress(
+      addressId: addressId,
+      recipientName: recipientName,
+      phone: phone,
+      streetAddress: streetAddress,
+      buildingNo: buildingNo,
+      floorNo: floorNo,
+      apartmentNo: apartmentNo,
+      city: city,
+      stateGovernorate: stateGovernorate,
+      postalCode: postalCode,
+      latitude: latitude,
+      longitude: longitude,
       isDefault: isDefault,
     );
   }

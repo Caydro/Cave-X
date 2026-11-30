@@ -24,6 +24,8 @@ class Address extends Model
         'city',
         'state_governorate',
         'postal_code',
+        'latitude',
+        'longitude',
         'is_default',
     ];
 
@@ -31,6 +33,8 @@ class Address extends Model
     {
         return [
             'is_default' => 'boolean',
+            'latitude' => 'float',
+            'longitude' => 'float',
         ];
     }
 
