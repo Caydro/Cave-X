@@ -78,8 +78,17 @@ class ApiClient {
     final response = error.response;
     if (response != null && response.data is Map<String, dynamic>) {
       final data = response.data as Map<String, dynamic>;
-      final message = data['message'] as String? ?? 'An unexpected server error occurred';
+      String message = data['message'] as String? ?? 'An unexpected server error occurred';
       final errors = data['errors'] as Map<String, dynamic>?;
+
+      if (errors != null && errors.isNotEmpty) {
+        final firstVal = errors.values.first;
+        if (firstVal is List && firstVal.isNotEmpty) {
+          message = firstVal.first.toString();
+        } else if (firstVal is String) {
+          message = firstVal;
+        }
+      }
 
       return DioException(
         requestOptions: error.requestOptions,
@@ -118,12 +127,29 @@ class ApiClient {
     return p;
   }
 
+  Future<Response<T>> _execute<T>(Future<Response<T>> Function() request) async {
+    try {
+      return await request();
+    } on DioException catch (e) {
+      if (e.error is ServerException) {
+        throw e.error as ServerException;
+      }
+      if (e.error is NetworkException) {
+        throw e.error as NetworkException;
+      }
+      throw ServerException(
+        message: e.message ?? 'Unknown server error',
+        statusCode: e.response?.statusCode ?? 500,
+      );
+    }
+  }
+
   Future<Response<T>> get<T>(
     String path, {
     Map<String, dynamic>? queryParameters,
     Options? options,
   }) async {
-    return await dio.get<T>(_normalizePath(path), queryParameters: queryParameters, options: options);
+    return _execute(() => dio.get<T>(_normalizePath(path), queryParameters: queryParameters, options: options));
   }
 
   Future<Response<T>> post<T>(
@@ -141,7 +167,7 @@ class ApiClient {
       };
     }
 
-    return await dio.post<T>(_normalizePath(path), data: data, queryParameters: queryParameters, options: effectiveOptions);
+    return _execute(() => dio.post<T>(_normalizePath(path), data: data, queryParameters: queryParameters, options: effectiveOptions));
   }
 
   Future<Response<T>> put<T>(
@@ -150,7 +176,7 @@ class ApiClient {
     Map<String, dynamic>? queryParameters,
     Options? options,
   }) async {
-    return await dio.put<T>(_normalizePath(path), data: data, queryParameters: queryParameters, options: options);
+    return _execute(() => dio.put<T>(_normalizePath(path), data: data, queryParameters: queryParameters, options: options));
   }
 
   Future<Response<T>> patch<T>(
@@ -159,7 +185,7 @@ class ApiClient {
     Map<String, dynamic>? queryParameters,
     Options? options,
   }) async {
-    return await dio.patch<T>(_normalizePath(path), data: data, queryParameters: queryParameters, options: options);
+    return _execute(() => dio.patch<T>(_normalizePath(path), data: data, queryParameters: queryParameters, options: options));
   }
 
   Future<Response<T>> delete<T>(
@@ -168,6 +194,6 @@ class ApiClient {
     Map<String, dynamic>? queryParameters,
     Options? options,
   }) async {
-    return await dio.delete<T>(_normalizePath(path), data: data, queryParameters: queryParameters, options: options);
+    return _execute(() => dio.delete<T>(_normalizePath(path), data: data, queryParameters: queryParameters, options: options));
   }
 }

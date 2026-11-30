@@ -60,6 +60,16 @@ class DatabaseSeeder extends Seeder
         ]);
         $customer->assignRole('customer');
 
+        $localCustomer = User::firstOrCreate(['email' => 'customer@cavex.local'], [
+            'name' => 'Cave X Customer',
+            'phone' => '+201099999999',
+            'password' => Hash::make('password'),
+            'status' => 'active',
+            'email_verified_at' => now(),
+            'phone_verified_at' => now(),
+        ]);
+        $localCustomer->assignRole('customer');
+
         // 3. Catalog Products & Categories
         $this->call(CatalogSeeder::class);
 
