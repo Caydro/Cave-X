@@ -9,6 +9,13 @@ class BuilderCubit extends Cubit<BuilderState> {
 
   BuilderCubit({required this.repository}) : super(const BuilderState());
 
+  @override
+  void emit(BuilderState state) {
+    if (!isClosed) {
+      super.emit(state);
+    }
+  }
+
   Future<List<BuilderComponentEntity>> fetchSlotOptions(String slot) async {
     try {
       return await repository.getComponentsBySlot(slot);

@@ -1,3 +1,6 @@
+import 'dart:io' show Platform;
+import 'package:flutter/foundation.dart' show kIsWeb;
+
 enum AppFlavor { dev, staging, prod }
 
 class AppConfig {
@@ -13,6 +16,14 @@ class AppConfig {
 
   static late final AppConfig instance;
 
+  static String _defaultDevBaseUrl() {
+    if (kIsWeb) return 'http://127.0.0.1:8000/api/v1';
+    try {
+      if (Platform.isAndroid) return 'http://10.0.2.2:8000/api/v1';
+    } catch (_) {}
+    return 'http://127.0.0.1:8000/api/v1';
+  }
+
   static void initialize({
     required AppFlavor flavor,
     String? apiBaseUrl,
@@ -26,7 +37,7 @@ class AppConfig {
       },
       apiBaseUrl: apiBaseUrl ??
           switch (flavor) {
-            AppFlavor.dev => 'http://10.0.2.2:8000/api/v1', // Android emulator default to Laragon
+            AppFlavor.dev => _defaultDevBaseUrl(),
             AppFlavor.staging => 'https://staging-api.cavex.store/api/v1',
             AppFlavor.prod => 'https://api.cavex.store/api/v1',
           },

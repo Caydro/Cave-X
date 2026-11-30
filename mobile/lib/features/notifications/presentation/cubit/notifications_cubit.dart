@@ -8,6 +8,13 @@ class NotificationsCubit extends Cubit<NotificationsState> {
 
   NotificationsCubit({required this.repository}) : super(const NotificationsInitial());
 
+  @override
+  void emit(NotificationsState state) {
+    if (!isClosed) {
+      super.emit(state);
+    }
+  }
+
   int get unreadCount => state is NotificationsLoaded ? (state as NotificationsLoaded).unreadCount : 0;
 
   Future<void> fetchNotifications() async {

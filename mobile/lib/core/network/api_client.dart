@@ -63,7 +63,9 @@ class ApiClient {
   DioException _handleDioError(DioException error) {
     if (error.error is SocketException ||
         error.type == DioExceptionType.connectionTimeout ||
-        error.type == DioExceptionType.receiveTimeout) {
+        error.type == DioExceptionType.sendTimeout ||
+        error.type == DioExceptionType.receiveTimeout ||
+        error.type == DioExceptionType.connectionError) {
       return DioException(
         requestOptions: error.requestOptions,
         error: const NetworkException('Unable to connect to Cave X servers. Please check your connection.'),

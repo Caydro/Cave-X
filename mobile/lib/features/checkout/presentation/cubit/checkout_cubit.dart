@@ -9,6 +9,13 @@ class CheckoutCubit extends Cubit<CheckoutState> {
 
   CheckoutCubit({required this.repository}) : super(const CheckoutInitial());
 
+  @override
+  void emit(CheckoutState state) {
+    if (!isClosed) {
+      super.emit(state);
+    }
+  }
+
   Future<void> loadCheckoutSummary() async {
     emit(const CheckoutLoading());
     try {

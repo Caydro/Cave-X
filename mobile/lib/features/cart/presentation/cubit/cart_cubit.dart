@@ -9,6 +9,13 @@ class CartCubit extends Cubit<CartState> {
 
   CartCubit({required this.repository}) : super(const CartInitial());
 
+  @override
+  void emit(CartState state) {
+    if (!isClosed) {
+      super.emit(state);
+    }
+  }
+
   CartEntity? get currentCart {
     if (state is CartLoaded) {
       return (state as CartLoaded).cart;

@@ -8,6 +8,13 @@ class CatalogCubit extends Cubit<CatalogState> {
 
   CatalogCubit({required this.repository}) : super(CatalogInitial());
 
+  @override
+  void emit(CatalogState state) {
+    if (!isClosed) {
+      super.emit(state);
+    }
+  }
+
   Future<void> fetchHomeSections() async {
     emit(CatalogLoading());
     try {

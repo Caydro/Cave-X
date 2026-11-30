@@ -8,6 +8,13 @@ class OrderTrackingCubit extends Cubit<OrderTrackingState> {
 
   OrderTrackingCubit({required this.repository}) : super(const OrderTrackingInitial());
 
+  @override
+  void emit(OrderTrackingState state) {
+    if (!isClosed) {
+      super.emit(state);
+    }
+  }
+
   Future<void> fetchUserOrders() async {
     emit(const OrderTrackingLoading());
     try {

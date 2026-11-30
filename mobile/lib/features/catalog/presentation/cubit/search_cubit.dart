@@ -8,6 +8,13 @@ class SearchCubit extends Cubit<SearchState> {
 
   SearchCubit({required this.repository}) : super(SearchInitial());
 
+  @override
+  void emit(SearchState state) {
+    if (!isClosed) {
+      super.emit(state);
+    }
+  }
+
   Future<void> search(String query, {int page = 1}) async {
     if (query.trim().isEmpty) {
       emit(SearchInitial());

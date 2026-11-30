@@ -306,6 +306,32 @@ class _HomeScreenState extends State<HomeScreen> {
                       );
                     }
 
+                    if (state is CatalogError) {
+                      return Center(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 40),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const Icon(Icons.cloud_off, size: 48, color: AppColors.textSecondary),
+                              const SizedBox(height: 12),
+                              Text(
+                                state.message,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(color: AppColors.textSecondary),
+                              ),
+                              const SizedBox(height: 16),
+                              ElevatedButton.icon(
+                                onPressed: () => _cubit.fetchHomeSections(),
+                                icon: const Icon(Icons.refresh),
+                                label: const Text('Retry Connection'),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    }
+
                     return const SizedBox.shrink();
                   },
                 ),

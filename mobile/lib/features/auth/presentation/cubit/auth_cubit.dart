@@ -8,6 +8,13 @@ class AuthCubit extends Cubit<AuthState> {
 
   AuthCubit({required this.repository}) : super(AuthInitial());
 
+  @override
+  void emit(AuthState state) {
+    if (!isClosed) {
+      super.emit(state);
+    }
+  }
+
   Future<void> checkAuthStatus() async {
     emit(AuthLoading());
     try {
