@@ -68,25 +68,27 @@ class _CartScreenState extends State<CartScreen> {
 
           return Stack(
             children: [
-              RefreshIndicator(
-                color: AppColors.primaryCyan,
-                backgroundColor: AppColors.surfaceCard,
-                onRefresh: () => context.read<CartCubit>().loadCart(),
-                child: ListView(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                  children: [
-                    _buildFreeShippingBar(cart),
-                    const SizedBox(height: 16),
-                    ...cart.items.map((item) => _buildCartItemCard(context, item)),
-                    const SizedBox(height: 16),
-                    _buildPromoSection(),
-                    const SizedBox(height: 16),
-                    _buildFinancialSummary(cart),
-                    const SizedBox(height: 16),
-                    _buildTrustBadges(),
-                    const SizedBox(height: 110), // Padding for sticky bottom checkout bar
-                  ],
+              Positioned.fill(
+                child: RefreshIndicator(
+                  color: AppColors.primaryCyan,
+                  backgroundColor: AppColors.surfaceCard,
+                  onRefresh: () => context.read<CartCubit>().loadCart(),
+                  child: ListView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    children: [
+                      _buildFreeShippingBar(cart),
+                      const SizedBox(height: 16),
+                      ...cart.items.map((item) => _buildCartItemCard(context, item)),
+                      const SizedBox(height: 16),
+                      _buildPromoSection(),
+                      const SizedBox(height: 16),
+                      _buildFinancialSummary(cart),
+                      const SizedBox(height: 16),
+                      _buildTrustBadges(),
+                      const SizedBox(height: 110), // Padding for sticky bottom checkout bar
+                    ],
+                  ),
                 ),
               ),
               Positioned(
@@ -277,30 +279,8 @@ class _CartScreenState extends State<CartScreen> {
   }
 
   Widget _buildCartItemCard(BuildContext context, CartItemEntity item) {
-    return Dismissible(
+    return Container(
       key: ValueKey('cart_item_${item.id}'),
-      direction: DismissDirection.endToStart,
-      background: Container(
-        alignment: Alignment.centerRight,
-        padding: const EdgeInsets.only(right: 20),
-        margin: const EdgeInsets.only(bottom: 12),
-        decoration: BoxDecoration(
-          color: AppColors.stateError,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: const Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.delete_outline, color: Colors.white, size: 24),
-            SizedBox(height: 2),
-            Text('Remove', style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold)),
-          ],
-        ),
-      ),
-      onDismissed: (_) {
-        context.read<CartCubit>().removeItem(itemId: item.id);
-      },
-      child: Container(
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
@@ -514,7 +494,6 @@ class _CartScreenState extends State<CartScreen> {
             ),
           ],
         ),
-      ),
     );
   }
 

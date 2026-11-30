@@ -160,56 +160,51 @@ class ScaffoldWithNavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: child,
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _calculateSelectedIndex(context),
-        onTap: (index) => _onItemTapped(index, context),
-        items: [
-          const BottomNavigationBarItem(
-            icon: Icon(Icons.home_outlined),
-            activeIcon: Icon(Icons.home),
-            label: 'Home',
-          ),
-          const BottomNavigationBarItem(
-            icon: Icon(Icons.grid_view_outlined),
-            activeIcon: Icon(Icons.grid_view),
-            label: 'Catalog',
-          ),
-          const BottomNavigationBarItem(
-            icon: Icon(Icons.memory_outlined),
-            activeIcon: Icon(Icons.memory),
-            label: 'Builder',
-          ),
-          BottomNavigationBarItem(
-            icon: BlocBuilder<CartCubit, CartState>(
-              builder: (context, state) {
-                final count = context.read<CartCubit>().totalItemCount;
-                return Badge(
+      bottomNavigationBar: BlocBuilder<CartCubit, CartState>(
+        builder: (context, state) {
+          final count = context.read<CartCubit>().totalItemCount;
+          return BottomNavigationBar(
+            currentIndex: _calculateSelectedIndex(context),
+            onTap: (index) => _onItemTapped(index, context),
+            items: [
+              const BottomNavigationBarItem(
+                icon: Icon(Icons.home_outlined),
+                activeIcon: Icon(Icons.home),
+                label: 'Home',
+              ),
+              const BottomNavigationBarItem(
+                icon: Icon(Icons.grid_view_outlined),
+                activeIcon: Icon(Icons.grid_view),
+                label: 'Catalog',
+              ),
+              const BottomNavigationBarItem(
+                icon: Icon(Icons.memory_outlined),
+                activeIcon: Icon(Icons.memory),
+                label: 'Builder',
+              ),
+              BottomNavigationBarItem(
+                icon: Badge(
                   isLabelVisible: count > 0,
                   label: Text('$count', style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold)),
                   backgroundColor: AppColors.secondaryOrange,
                   child: const Icon(Icons.shopping_cart_outlined),
-                );
-              },
-            ),
-            activeIcon: BlocBuilder<CartCubit, CartState>(
-              builder: (context, state) {
-                final count = context.read<CartCubit>().totalItemCount;
-                return Badge(
+                ),
+                activeIcon: Badge(
                   isLabelVisible: count > 0,
                   label: Text('$count', style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold)),
                   backgroundColor: AppColors.secondaryOrange,
                   child: const Icon(Icons.shopping_cart),
-                );
-              },
-            ),
-            label: 'Cart',
-          ),
-          const BottomNavigationBarItem(
-            icon: Icon(Icons.person_outline),
-            activeIcon: Icon(Icons.person),
-            label: 'Profile',
-          ),
-        ],
+                ),
+                label: 'Cart',
+              ),
+              const BottomNavigationBarItem(
+                icon: Icon(Icons.person_outline),
+                activeIcon: Icon(Icons.person),
+                label: 'Profile',
+              ),
+            ],
+          );
+        },
       ),
     );
   }
