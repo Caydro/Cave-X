@@ -1,0 +1,49 @@
+{
+  "@@locale": "ar",
+  "appName": "كيف إكس",
+  "appTagline": "عتاد الحواسيب الاحترافي ومكونات الإلكترونيات",
+
+  "commonOk": "موافق",
+  "commonCancel": "إلغاء",
+  "commonRetry": "إعادة المحاولة",
+  "commonError": "حدث خطأ غير متوقع",
+  "commonLoading": "جاري التحميل...",
+  "commonSave": "حفظ",
+  "commonBack": "رجوع",
+  "commonNext": "التالي",
+  "commonSearch": "ابحث عن المعالجات، كروت الشاشة، القطع...",
+
+  "navHome": "الرئيسية",
+  "navCatalog": "المنتجات",
+  "navPcBuilder": "مُجمّع الحواسيب",
+  "navCart": "السلة",
+  "navProfile": "حسابي",
+
+  "homeFlashDeals": "عروض خاطفة",
+  "homeCategories": "الأقسام",
+  "homeCaveOriginals": "منتجات كيف إكس الأصلية",
+  "homeTopSellers": "الأكثر مبيعاً",
+  "homeViewAll": "عرض الكل",
+
+  "productAddToCart": "إضافة إلى السلة",
+  "productBuyNow": "شراء فوري",
+  "productInStock": "متوفر في المخزن",
+  "productLowStock": "الكمية محدودة",
+  "productOutOfStock": "نفدت الكمية",
+  "productSpecifications": "المواصفات التقنية",
+  "productCompatibility": "توافقية العتاد",
+
+  "cartTitle": "سلة المشتريات",
+  "cartEmpty": "سلة المشتريات فارغة",
+  "cartCheckout": "متابعة الشراء",
+  "cartSubtotal": "المجموع الفرعي",
+  "cartShipping": "الشحن",
+  "cartTax": "ضريبة القيمة المضافة (14% مشمولة)",
+  "cartTotal": "الإجمالي",
+
+  "pcBuilderTitle": "مُجمّع حواسيب كيف إكس",
+  "pcBuilderCompatibilityCheck": "فحص توافقية القطع",
+  "pcBuilderWattageEstimated": "استهلاك الطاقة التقديري",
+  "pcBuilderTotal": "إجمالي التجميعة",
+  "pcBuilderAddAllToCart": "إضافة التجميعة كاملة للسلة"
+}

@@ -1,0 +1,49 @@
+{
+  "@@locale": "en",
+  "appName": "Cave X",
+  "appTagline": "High-Performance PC Hardware & Maker Electronics",
+
+  "commonOk": "OK",
+  "commonCancel": "Cancel",
+  "commonRetry": "Retry",
+  "commonError": "Something went wrong",
+  "commonLoading": "Loading...",
+  "commonSave": "Save",
+  "commonBack": "Back",
+  "commonNext": "Next",
+  "commonSearch": "Search components, GPUs, CPUs, tools...",
+
+  "navHome": "Home",
+  "navCatalog": "Catalog",
+  "navPcBuilder": "PC Builder",
+  "navCart": "Cart",
+  "navProfile": "Profile",
+
+  "homeFlashDeals": "Flash Deals",
+  "homeCategories": "Browse Categories",
+  "homeCaveOriginals": "Cave X Originals",
+  "homeTopSellers": "Top Sellers",
+  "homeViewAll": "View All",
+
+  "productAddToCart": "Add to Cart",
+  "productBuyNow": "Buy Now",
+  "productInStock": "In Stock",
+  "productLowStock": "Low Stock",
+  "productOutOfStock": "Out of Stock",
+  "productSpecifications": "Technical Specifications",
+  "productCompatibility": "Hardware Compatibility",
+
+  "cartTitle": "Shopping Cart",
+  "cartEmpty": "Your cart is empty",
+  "cartCheckout": "Proceed to Checkout",
+  "cartSubtotal": "Subtotal",
+  "cartShipping": "Shipping",
+  "cartTax": "VAT (14% Included)",
+  "cartTotal": "Total",
+
+  "pcBuilderTitle": "Cave X PC Builder",
+  "pcBuilderCompatibilityCheck": "System Compatibility",
+  "pcBuilderWattageEstimated": "Estimated Power Draw",
+  "pcBuilderTotal": "Build Total",
+  "pcBuilderAddAllToCart": "Add All Components to Cart"
+}
