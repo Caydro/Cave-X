@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -25,17 +26,18 @@ class _AddressesScreenState extends State<AddressesScreen> {
     final uri = Uri.parse(url);
     try {
       final launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
-      if (!launched && mounted) {
-        CyberSnackBar.showError(
-          context: context,
-          message: 'Unable to open Google Maps.',
-        );
+      if (!launched) {
+        final fallback = await launchUrl(uri, mode: LaunchMode.platformDefault);
+        if (!fallback) throw Exception('Could not launch URL');
       }
-    } catch (e) {
+    } catch (_) {
+      // Fallback: Copy link to clipboard when running on emulator/desktop without browser channel
+      await Clipboard.setData(ClipboardData(text: url));
       if (mounted) {
-        CyberSnackBar.showError(
+        CyberSnackBar.showSuccess(
           context: context,
-          message: 'Could not open map: $e',
+          title: 'Map Link Copied',
+          subtitle: 'Google Maps link copied to clipboard. You can paste it into your browser.',
         );
       }
     }
