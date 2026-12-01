@@ -38,9 +38,9 @@ class MessageModel extends MessageEntity {
       id: (json['id'] as num?)?.toInt() ?? 0,
       conversationId: (json['conversation_id'] as num?)?.toInt() ?? 0,
       senderId: (json['sender_id'] as num?)?.toInt() ?? 0,
-      type: MessageType.fromString(json['type'] as String?),
-      body: json['body'] as String? ?? '',
-      clientUuid: json['client_uuid'] as String?,
+      type: MessageType.fromString(_extractEnumValue(json['type'])),
+      body: json['body']?.toString() ?? '',
+      clientUuid: json['client_uuid']?.toString(),
       metadata: metadata,
       flags: flags,
       readAt: readAt,
@@ -50,6 +50,13 @@ class MessageModel extends MessageEntity {
           ? MessageDeliveryStatus.read
           : MessageDeliveryStatus.sent,
     );
+  }
+
+  static String? _extractEnumValue(dynamic raw) {
+    if (raw == null) return null;
+    if (raw is String) return raw;
+    if (raw is Map && raw['value'] != null) return raw['value'].toString();
+    return raw.toString();
   }
 }
 

@@ -35,11 +35,18 @@ class ChatListingSummaryModel extends ChatListingSummaryEntity {
 
     return ChatListingSummaryModel(
       id: (json['id'] as num?)?.toInt() ?? 0,
-      title: json['title'] as String? ?? 'Listing',
+      title: json['title']?.toString() ?? 'Listing',
       price: _parseDouble(json['price']),
       primaryImage: primaryImage,
-      status: json['status'] as String? ?? 'active',
+      status: _extractEnumValue(json['status']) ?? 'active',
     );
+  }
+
+  static String? _extractEnumValue(dynamic raw) {
+    if (raw == null) return null;
+    if (raw is String) return raw;
+    if (raw is Map && raw['value'] != null) return raw['value'].toString();
+    return raw.toString();
   }
 
   static double _parseDouble(dynamic value) {

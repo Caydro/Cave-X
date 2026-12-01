@@ -34,8 +34,8 @@ class MeetupModel extends MeetupEntity {
       scheduledAt:
           DateTime.tryParse(json['scheduled_at']?.toString() ?? '') ??
               DateTime.now(),
-      note: json['note'] as String?,
-      status: MeetupStatus.fromString(json['status'] as String?),
+      note: json['note']?.toString(),
+      status: MeetupStatus.fromString(_extractEnumValue(json['status'])),
       safeSpotId: (json['safe_spot_id'] as num?)?.toInt(),
       buyerArrivedAt:
           DateTime.tryParse(json['buyer_arrived_at']?.toString() ?? ''),
@@ -43,6 +43,13 @@ class MeetupModel extends MeetupEntity {
           DateTime.tryParse(json['seller_arrived_at']?.toString() ?? ''),
       createdAt: DateTime.tryParse(json['created_at']?.toString() ?? ''),
     );
+  }
+
+  static String? _extractEnumValue(dynamic raw) {
+    if (raw == null) return null;
+    if (raw is String) return raw;
+    if (raw is Map && raw['value'] != null) return raw['value'].toString();
+    return raw.toString();
   }
 
   static double _parseDouble(dynamic value) {

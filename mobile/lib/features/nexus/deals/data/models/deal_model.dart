@@ -33,14 +33,21 @@ class DealModel extends DealEntity {
               : 0),
       offerId: (json['offer_id'] as num?)?.toInt(),
       agreedPrice: _parseDouble(json['agreed_price'] ?? json['price']),
-      status: DealStatus.fromString(json['status'] as String?),
+      status: DealStatus.fromString(_extractEnumValue(json['status'])),
       completedAt: DateTime.tryParse(json['completed_at']?.toString() ?? ''),
       cancelledBy: (json['cancelled_by'] as num?)?.toInt(),
-      cancelReason: json['cancel_reason'] as String?,
+      cancelReason: json['cancel_reason']?.toString(),
       createdAt: DateTime.tryParse(json['created_at']?.toString() ?? '') ??
           DateTime.now(),
       updatedAt: DateTime.tryParse(json['updated_at']?.toString() ?? ''),
     );
+  }
+
+  static String? _extractEnumValue(dynamic raw) {
+    if (raw == null) return null;
+    if (raw is String) return raw;
+    if (raw is Map && raw['value'] != null) return raw['value'].toString();
+    return raw.toString();
   }
 
   static double _parseDouble(dynamic value) {
