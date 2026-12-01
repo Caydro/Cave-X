@@ -1,4 +1,5 @@
-import '../../../../../core/network/api_client.dart';
+import 'package:cave_x/core/network/api_client.dart';
+
 import '../../domain/entities/listing_entity.dart';
 import '../models/listing_model.dart';
 
@@ -75,16 +76,24 @@ class ListingsRemoteDataSourceImpl implements ListingsRemoteDataSource {
     return PaginatedListingsModel.fromJson(body);
   }
 
+  Map<String, dynamic> _extractDataMap(Map<String, dynamic>? body) {
+    if (body == null) return <String, dynamic>{};
+    final inner = body['data'];
+    if (inner is Map<String, dynamic>) {
+      return inner;
+    }
+    if (inner is Map) {
+      return Map<String, dynamic>.from(inner);
+    }
+    return body;
+  }
+
   @override
   Future<ListingModel> getListingDetail(int id) async {
     final response = await apiClient.get<Map<String, dynamic>>(
       'nexus/listings/$id',
     );
-    final body = response.data ?? <String, dynamic>{};
-    final data = body['data'] is Map<String, dynamic>
-        ? body['data'] as Map<String, dynamic>
-        : body;
-    return ListingModel.fromJson(data);
+    return ListingModel.fromJson(_extractDataMap(response.data));
   }
 
   @override
@@ -111,11 +120,7 @@ class ListingsRemoteDataSourceImpl implements ListingsRemoteDataSource {
         'is_negotiable': isNegotiable,
       },
     );
-    final body = response.data ?? <String, dynamic>{};
-    final data = body['data'] is Map<String, dynamic>
-        ? body['data'] as Map<String, dynamic>
-        : body;
-    return ListingModel.fromJson(data);
+    return ListingModel.fromJson(_extractDataMap(response.data));
   }
 
   @override
@@ -147,11 +152,7 @@ class ListingsRemoteDataSourceImpl implements ListingsRemoteDataSource {
       'nexus/listings/$id',
       data: payload,
     );
-    final body = response.data ?? <String, dynamic>{};
-    final data = body['data'] is Map<String, dynamic>
-        ? body['data'] as Map<String, dynamic>
-        : body;
-    return ListingModel.fromJson(data);
+    return ListingModel.fromJson(_extractDataMap(response.data));
   }
 
   @override
