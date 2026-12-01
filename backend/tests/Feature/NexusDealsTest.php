@@ -11,7 +11,6 @@ use App\Enums\Nexus\OfferStatus;
 use App\Models\NexusConversation;
 use App\Models\NexusDeal;
 use App\Models\NexusListing;
-use App\Models\NexusOffer;
 use App\Models\User;
 use App\Services\Nexus\NexusDealStateMachine;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -28,7 +27,7 @@ class NexusDealsTest extends TestCase
         return NexusListing::create([
             'user_id' => $seller->id,
             'title' => 'RTX 4070 Ti Super',
-            'slug' => 'rtx-4070-ti-super-' . uniqid(),
+            'slug' => 'rtx-4070-ti-super-'.uniqid(),
             'description' => 'Clean GPU in original box.',
             'category' => ListingCategory::Gpu,
             'condition' => ListingCondition::LikeNew,

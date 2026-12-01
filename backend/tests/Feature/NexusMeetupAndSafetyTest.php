@@ -31,7 +31,7 @@ class NexusMeetupAndSafetyTest extends TestCase
         $listing = NexusListing::create([
             'user_id' => $seller->id,
             'title' => 'RTX 4080 Founders Edition',
-            'slug' => 'rtx-4080-fe-' . uniqid(),
+            'slug' => 'rtx-4080-fe-'.uniqid(),
             'description' => 'Mint condition GPU.',
             'category' => ListingCategory::Gpu,
             'condition' => ListingCondition::LikeNew,
@@ -282,7 +282,7 @@ class NexusMeetupAndSafetyTest extends TestCase
         $listing = NexusListing::create([
             'user_id' => $seller->id,
             'title' => 'Suspicious GPU',
-            'slug' => 'suspicious-gpu-' . uniqid(),
+            'slug' => 'suspicious-gpu-'.uniqid(),
             'description' => 'Too cheap.',
             'category' => ListingCategory::Gpu,
             'condition' => ListingCondition::Used,

@@ -10,6 +10,7 @@ use App\Models\NexusMessage;
 use App\Models\User;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\UniqueConstraintViolationException;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -91,7 +92,7 @@ class NexusChatService
     /**
      * Cursor-paginated messages for a conversation.
      *
-     * @return array{messages: \Illuminate\Support\Collection<int, NexusMessage>, meta: array<string, mixed>}
+     * @return array{messages: Collection<int, NexusMessage>, meta: array<string, mixed>}
      */
     public function getMessages(
         NexusConversation $conversation,

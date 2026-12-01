@@ -22,7 +22,7 @@ class StoreMeetupRequest extends FormRequest
             'address' => ['required_without:safe_spot_id', 'string', 'max:500'],
             'lat' => ['required_without:safe_spot_id', 'numeric', 'between:-90,90'],
             'lng' => ['required_without:safe_spot_id', 'numeric', 'between:-180,180'],
-            'scheduled_at' => ['required', 'date', 'after:now', 'before_or_equal:' . now()->addDays(14)->toDateTimeString()],
+            'scheduled_at' => ['required', 'date', 'after:now', 'before_or_equal:'.now()->addDays(14)->toDateTimeString()],
             'note' => ['nullable', 'string', 'max:500'],
         ];
     }

@@ -6,6 +6,7 @@ use App\Enums\Nexus\OfferStatus;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class NexusOffer extends Model
 {
@@ -57,7 +58,7 @@ class NexusOffer extends Model
         return $this->belongsTo(self::class, 'parent_offer_id');
     }
 
-    public function deal(): \Illuminate\Database\Eloquent\Relations\HasOne
+    public function deal(): HasOne
     {
         return $this->hasOne(NexusDeal::class, 'offer_id');
     }

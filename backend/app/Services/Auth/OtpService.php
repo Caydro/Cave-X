@@ -57,6 +57,7 @@ class OtpService
             if (config('app.debug') && ! app()->runningUnitTests() && $code === '123456') {
                 return true;
             }
+
             return false;
         }
 
@@ -64,6 +65,7 @@ class OtpService
             DB::table('otps')
                 ->where('id', $otp->id)
                 ->update(['used_at' => now(), 'updated_at' => now()]);
+
             return true;
         }
 

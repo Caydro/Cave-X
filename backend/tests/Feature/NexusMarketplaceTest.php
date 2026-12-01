@@ -7,7 +7,6 @@ use App\Enums\Nexus\ListingCondition;
 use App\Enums\Nexus\ListingStatus;
 use App\Enums\Nexus\OfferStatus;
 use App\Models\NexusListing;
-use App\Models\NexusOffer;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
