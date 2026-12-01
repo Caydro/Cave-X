@@ -55,6 +55,11 @@ import '../../features/nexus/reviews/data/datasources/reviews_remote_datasource.
 import '../../features/nexus/reviews/data/repositories/reviews_repository_impl.dart';
 import '../../features/nexus/reviews/domain/repositories/reviews_repository.dart';
 import '../../features/nexus/reviews/presentation/cubit/review_cubit.dart';
+import '../../features/hardware_explorer/data/datasources/hardware_explorer_remote_datasource.dart';
+import '../../features/hardware_explorer/data/repositories/hardware_explorer_repository_impl.dart';
+import '../../features/hardware_explorer/domain/repositories/hardware_explorer_repository.dart';
+import '../../features/hardware_explorer/presentation/cubit/hardware_detail_cubit.dart';
+import '../../features/hardware_explorer/presentation/cubit/hardware_explorer_cubit.dart';
 import '../network/api_client.dart';
 import '../storage/secure_storage_service.dart';
 
@@ -244,5 +249,21 @@ Future<void> initDependencies() async {
       repository: sl<SellerProfileRepository>(),
       reviewsRepository: sl<ReviewsRepository>(),
     ),
+  );
+
+  // Hardware Knowledge Base & Explorer Feature
+  sl.registerLazySingleton<HardwareExplorerRemoteDataSource>(
+    () => HardwareExplorerRemoteDataSourceImpl(apiClient: sl<ApiClient>()),
+  );
+  sl.registerLazySingleton<HardwareExplorerRepository>(
+    () => HardwareExplorerRepositoryImpl(
+      remoteDataSource: sl<HardwareExplorerRemoteDataSource>(),
+    ),
+  );
+  sl.registerFactory<HardwareExplorerCubit>(
+    () => HardwareExplorerCubit(repository: sl<HardwareExplorerRepository>()),
+  );
+  sl.registerFactory<HardwareDetailCubit>(
+    () => HardwareDetailCubit(repository: sl<HardwareExplorerRepository>()),
   );
 }

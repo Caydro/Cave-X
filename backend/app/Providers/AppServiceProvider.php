@@ -5,8 +5,10 @@ namespace App\Providers;
 use App\Models\NexusConversation;
 use App\Models\NexusDeal;
 use App\Models\NexusMeetup;
+use App\Modules\HardwareCatalog\Contracts\HardwareSearchInterface;
 use App\Modules\HardwareCatalog\Models\HardwareComponent;
 use App\Modules\HardwareCatalog\Observers\HardwareComponentObserver;
+use App\Modules\HardwareCatalog\Search\MysqlFullTextSearchDriver;
 use App\Policies\NexusConversationPolicy;
 use App\Policies\NexusDealPolicy;
 use App\Policies\NexusMeetupPolicy;
@@ -23,7 +25,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind(HardwareSearchInterface::class, MysqlFullTextSearchDriver::class);
     }
 
     /**

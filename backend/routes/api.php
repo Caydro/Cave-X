@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\CheckoutController;
 use App\Http\Controllers\Api\V1\CompareController;
 use App\Http\Controllers\Api\V1\DeviceTokenController;
+use App\Http\Controllers\Api\V1\Hardware\HardwareExplorerController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\HomeController;
 use App\Http\Controllers\Api\V1\Nexus\NexusConversationController;
@@ -50,6 +51,16 @@ Route::prefix('v1')->group(function () {
     // Search & Suggestions
     Route::get('/search', [SearchController::class, 'search'])->name('api.v1.search');
     Route::get('/search/suggestions', [SearchController::class, 'suggestions'])->name('api.v1.search.suggestions');
+    Route::get('/search/hardware', [HardwareExplorerController::class, 'search'])->name('api.v1.search.hardware');
+
+    // Hardware Knowledge Base Explorer
+    Route::prefix('hardware')->group(function () {
+        Route::get('/types', [HardwareExplorerController::class, 'types'])->name('api.v1.hardware.types');
+        Route::get('/facets/{type}', [HardwareExplorerController::class, 'facets'])->name('api.v1.hardware.facets');
+        Route::get('/{id}/similar', [HardwareExplorerController::class, 'similar'])->whereNumber('id')->name('api.v1.hardware.similar');
+        Route::get('/{type}', [HardwareExplorerController::class, 'index'])->name('api.v1.hardware.index');
+        Route::get('/{type}/{slug}', [HardwareExplorerController::class, 'show'])->name('api.v1.hardware.show');
+    });
 
     // Cart Routes (Public for guest / authenticated)
     Route::get('/cart', [CartController::class, 'index'])->name('api.v1.cart.index');

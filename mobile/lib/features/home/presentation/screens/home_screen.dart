@@ -122,6 +122,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
                 // PC Builder Engine Callout Banner (Always accessible)
                 _buildPcBuilderCallout(context),
+                const SizedBox(height: 12),
+
+                // Hardware Encyclopedia Callout Banner
+                _buildHardwareEncyclopediaCallout(context),
                 const SizedBox(height: 20),
 
                 BlocBuilder<CatalogCubit, CatalogState>(
@@ -480,6 +484,62 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
             const Icon(Icons.chevron_right, color: AppColors.primaryCyan),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHardwareEncyclopediaCallout(BuildContext context) {
+    return GestureDetector(
+      onTap: () => context.push('/hardware-explorer'),
+      child: Container(
+        padding: const EdgeInsetsDirectional.all(14),
+        decoration: BoxDecoration(
+          color: AppColors.surfaceCard,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: AppColors.borderSubtle),
+        ),
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsetsDirectional.all(10),
+              decoration: BoxDecoration(
+                color: AppColors.primaryCyan.withAlpha(24),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: const Icon(
+                Icons.menu_book_outlined,
+                color: AppColors.primaryCyan,
+                size: 24,
+              ),
+            ),
+            const SizedBox(width: 14),
+            const Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'HARDWARE ENCYCLOPEDIA',
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.textPrimary,
+                      letterSpacing: 0.5,
+                    ),
+                  ),
+                  SizedBox(height: 3),
+                  Text(
+                    'Browse specs, benchmarks & lineage for CPUs, GPUs & more',
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const Icon(Icons.chevron_right, color: AppColors.textSecondary),
           ],
         ),
       ),

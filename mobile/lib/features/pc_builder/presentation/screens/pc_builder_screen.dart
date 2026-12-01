@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../cubit/builder_cubit.dart';
 import '../cubit/builder_state.dart';
@@ -77,6 +78,11 @@ class PcBuilderScreen extends StatelessWidget {
               ),
             ),
             actions: [
+              IconButton(
+                tooltip: 'Hardware Encyclopedia',
+                icon: const Icon(Icons.menu_book_outlined, color: AppColors.primaryCyan),
+                onPressed: () => context.push('/hardware-explorer'),
+              ),
               if (state.populatedCount > 0)
                 IconButton(
                   tooltip: 'Clear Rig',

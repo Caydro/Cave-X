@@ -17,6 +17,8 @@ import '../../features/checkout/presentation/screens/orders_list_screen.dart';
 import '../../features/notifications/presentation/screens/notifications_screen.dart';
 import '../../features/catalog/presentation/screens/catalog_screen.dart';
 import '../../features/catalog/presentation/screens/product_details_screen.dart';
+import '../../features/hardware_explorer/presentation/pages/hardware_detail_page.dart';
+import '../../features/hardware_explorer/presentation/pages/hardware_explorer_page.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/nexus/chat/domain/entities/conversation_entity.dart';
 import '../../features/nexus/chat/presentation/pages/nexus_chat_room_page.dart';
@@ -117,6 +119,23 @@ class AppRouter {
       GoRoute(
         path: '/saved-builds',
         builder: (context, state) => const SavedBuildsScreen(),
+      ),
+
+      // Hardware Encyclopedia & Explorer Routes
+      GoRoute(
+        path: '/hardware-explorer',
+        builder: (context, state) {
+          final type = state.uri.queryParameters['type'];
+          return HardwareExplorerPage(initialType: type);
+        },
+      ),
+      GoRoute(
+        path: '/hardware/:type/:slug',
+        builder: (context, state) {
+          final type = state.pathParameters['type'] ?? 'cpu';
+          final slug = state.pathParameters['slug'] ?? '';
+          return HardwareDetailPage(typeCode: type, slug: slug);
+        },
       ),
 
       // Nexus P2P Marketplace Routes
