@@ -83,7 +83,9 @@ Route::prefix('v1')->group(function () {
         Route::get('/components', [PcBuilderController::class, 'components'])->name('api.v1.builder.components');
         Route::get('/components/{type}', [BuilderCompatibilityController::class, 'components'])->name('api.v1.builder.components.by-type');
         Route::post('/check', [BuilderCompatibilityController::class, 'check'])->name('api.v1.builder.check');
-        Route::post('/report', [BuilderReportController::class, 'report'])->name('api.v1.builder.report');
+        Route::post('/report', [BuilderReportController::class, 'report'])
+            ->middleware('throttle:builder-report')
+            ->name('api.v1.builder.report');
         Route::get('/reports/{share_token}', [BuilderReportController::class, 'showByShareToken'])->name('api.v1.builder.reports.share');
         Route::post('/compare', [BuilderReportController::class, 'compare'])->name('api.v1.builder.compare');
         Route::post('/upgrades', [BuilderReportController::class, 'upgrades'])->name('api.v1.builder.upgrades');
