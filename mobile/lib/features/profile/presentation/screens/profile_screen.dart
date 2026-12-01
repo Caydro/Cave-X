@@ -1,14 +1,123 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:cave_x/core/di/injection.dart';
+import 'package:cave_x/core/errors/exceptions.dart';
+import 'package:cave_x/core/network/api_client.dart';
 import 'package:cave_x/core/theme/app_colors.dart';
+import 'package:cave_x/core/widgets/cyber_snackbar.dart';
 import 'package:cave_x/features/auth/presentation/cubit/auth_cubit.dart';
 import 'package:cave_x/features/auth/presentation/cubit/auth_state.dart';
 import '../widgets/edit_profile_dialog.dart';
 import '../widgets/security_password_dialog.dart';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
+
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  bool _isResettingDatabase = false;
+
+  Future<void> _resetDatabase() async {
+    if (_isResettingDatabase) return;
+    setState(() => _isResettingDatabase = true);
+
+    try {
+      final response = await sl<ApiClient>().post('admin/database/reset');
+      if (!mounted) return;
+      final data = response.data;
+      final subtitle = data is Map<String, dynamic>
+          ? data['message'] as String?
+          : null;
+      CyberSnackBar.showSuccess(
+        context: context,
+        title: 'Database Reset Complete',
+        subtitle: subtitle ??
+            'All dummy data wiped. Admin account & roles preserved.',
+        actionLabel: 'OK',
+        onAction: () {},
+      );
+    } on ServerException catch (e) {
+      if (!mounted) return;
+      CyberSnackBar.showError(context: context, message: e.message);
+    } on NetworkException catch (e) {
+      if (!mounted) return;
+      CyberSnackBar.showError(context: context, message: e.message);
+    } catch (e) {
+      if (!mounted) return;
+      CyberSnackBar.showError(
+        context: context,
+        message: 'Failed to reset database: $e',
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _isResettingDatabase = false);
+      }
+    }
+  }
+
+  void _showResetDatabaseDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          backgroundColor: AppColors.surfaceElevated,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+            side: const BorderSide(color: AppColors.stateError, width: 1),
+          ),
+          title: const Row(
+            children: [
+              Icon(Icons.warning_amber_rounded, color: AppColors.stateError),
+              SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Reset Database for Production?',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          content: const Text(
+            'This will permanently wipe all dummy products, listings, chats, orders, and carts while keeping the admin account & roles. This action cannot be undone.',
+            style: TextStyle(
+              color: AppColors.textSecondary,
+              fontSize: 13,
+              height: 1.4,
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: const Text(
+                'Cancel',
+                style: TextStyle(color: AppColors.textSecondary),
+              ),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.of(dialogContext).pop();
+                _resetDatabase();
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.stateError,
+                foregroundColor: Colors.white,
+                minimumSize: const Size(80, 36),
+              ),
+              child: const Text('Reset Database'),
+            ),
+          ],
+        );
+      },
+    );
+  }
 
   void _showDeleteAccountDialog(BuildContext context) {
     showDialog(
@@ -257,6 +366,83 @@ class ProfileScreen extends StatelessWidget {
                   ),
 
                   const SizedBox(height: 24),
+
+                  if (user.isAdmin) ...[
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: AppColors.surfaceCard,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: AppColors.stateError.withAlpha(100),
+                        ),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Row(
+                            children: [
+                              Icon(
+                                Icons.admin_panel_settings_outlined,
+                                color: AppColors.stateError,
+                                size: 18,
+                              ),
+                              SizedBox(width: 8),
+                              Text(
+                                'Database & Production Tools',
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w800,
+                                  color: AppColors.textPrimary,
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 6),
+                          const Text(
+                            'Prepare the backend for production by clearing seeded and test data.',
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: AppColors.textSecondary,
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          SizedBox(
+                            width: double.infinity,
+                            child: ElevatedButton.icon(
+                              onPressed: _isResettingDatabase
+                                  ? null
+                                  : () => _showResetDatabaseDialog(context),
+                              icon: _isResettingDatabase
+                                  ? const SizedBox(
+                                      width: 16,
+                                      height: 16,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                        color: Colors.white,
+                                      ),
+                                    )
+                                  : const Icon(
+                                      Icons.restore_from_trash_outlined,
+                                      size: 18,
+                                    ),
+                              label: Text(
+                                _isResettingDatabase
+                                    ? 'Resetting Database...'
+                                    : 'Restore Empty Database (Production Reset)',
+                              ),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.stateError,
+                                foregroundColor: Colors.white,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                  ],
 
                   // Logout Button
                   OutlinedButton.icon(

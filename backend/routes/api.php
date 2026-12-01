@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\V1\AddressController;
+use App\Http\Controllers\Api\V1\AdminDatabaseController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\BrandController;
 use App\Http\Controllers\Api\V1\CartController;
@@ -180,6 +181,9 @@ Route::prefix('v1')->group(function () {
         // Device Push Tokens
         Route::post('/devices', [DeviceTokenController::class, 'store'])->name('api.v1.devices.store');
         Route::delete('/devices', [DeviceTokenController::class, 'destroy'])->name('api.v1.devices.destroy');
+
+        // Admin Database Maintenance
+        Route::post('/admin/database/reset', [AdminDatabaseController::class, 'reset'])->name('api.v1.admin.database.reset');
     });
 
     // Nexus P2P Marketplace (Public)
