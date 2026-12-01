@@ -119,6 +119,59 @@ class PcBuilderScreen extends StatelessWidget {
                 child: ListView(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   children: [
+                    // Smart Builder v2 Entry Card
+                    GestureDetector(
+                      onTap: () => context.push('/smart-builder'),
+                      child: Container(
+                        padding: const EdgeInsetsDirectional.all(14),
+                        margin: const EdgeInsetsDirectional.only(bottom: 14),
+                        decoration: BoxDecoration(
+                          color: AppColors.primaryCyan.withAlpha(20),
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: AppColors.primaryCyan.withAlpha(110),
+                          ),
+                        ),
+                        child: const Row(
+                          children: [
+                            Icon(
+                              Icons.auto_awesome,
+                              color: AppColors.primaryCyan,
+                              size: 24,
+                            ),
+                            SizedBox(width: 12),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'SMART BUILDER & SUITABILITY REPORT',
+                                    style: TextStyle(
+                                      color: AppColors.primaryCyan,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w800,
+                                      letterSpacing: 0.5,
+                                    ),
+                                  ),
+                                  SizedBox(height: 2),
+                                  Text(
+                                    'Check bottlenecks, workload scores & upgrade advisor',
+                                    style: TextStyle(
+                                      color: AppColors.textSecondary,
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Icon(
+                              Icons.chevron_right,
+                              color: AppColors.primaryCyan,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                     // 1. Live Telemetry & Wattage Meter Card
                     WattageMeterCard(
                       compatibility: state.compatibility,

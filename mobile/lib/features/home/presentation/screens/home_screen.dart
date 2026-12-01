@@ -126,6 +126,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
                 // Hardware Encyclopedia Callout Banner
                 _buildHardwareEncyclopediaCallout(context),
+                const SizedBox(height: 12),
+
+                // Smart Builder & Suitability Advisor Callout
+                _buildSmartBuilderCallout(context),
                 const SizedBox(height: 20),
 
                 BlocBuilder<CatalogCubit, CatalogState>(
@@ -540,6 +544,62 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
             const Icon(Icons.chevron_right, color: AppColors.textSecondary),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSmartBuilderCallout(BuildContext context) {
+    return GestureDetector(
+      onTap: () => context.push('/smart-builder'),
+      child: Container(
+        padding: const EdgeInsetsDirectional.all(14),
+        decoration: BoxDecoration(
+          color: AppColors.surfaceCard,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: AppColors.primaryCyan.withAlpha(80)),
+        ),
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsetsDirectional.all(10),
+              decoration: BoxDecoration(
+                color: AppColors.primaryCyan.withAlpha(24),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: const Icon(
+                Icons.auto_awesome,
+                color: AppColors.primaryCyan,
+                size: 24,
+              ),
+            ),
+            const SizedBox(width: 14),
+            const Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'SMART PC BUILDER & REPORT',
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.textPrimary,
+                      letterSpacing: 0.5,
+                    ),
+                  ),
+                  SizedBox(height: 3),
+                  Text(
+                    'Compatibility check, workload scores, bottlenecks & upgrades',
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const Icon(Icons.chevron_right, color: AppColors.primaryCyan),
           ],
         ),
       ),

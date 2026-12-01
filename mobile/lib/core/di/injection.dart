@@ -58,6 +58,13 @@ import '../../features/nexus/reviews/presentation/cubit/review_cubit.dart';
 import '../../features/hardware_explorer/data/datasources/hardware_explorer_remote_datasource.dart';
 import '../../features/hardware_explorer/data/repositories/hardware_explorer_repository_impl.dart';
 import '../../features/hardware_explorer/domain/repositories/hardware_explorer_repository.dart';
+import '../../features/smart_builder/data/datasources/smart_builder_remote_datasource.dart';
+import '../../features/smart_builder/data/repositories/smart_builder_repository_impl.dart';
+import '../../features/smart_builder/domain/repositories/smart_builder_repository.dart';
+import '../../features/smart_builder/presentation/cubit/compare_builds_cubit.dart';
+import '../../features/smart_builder/presentation/cubit/compatible_picker_cubit.dart';
+import '../../features/smart_builder/presentation/cubit/report_cubit.dart';
+import '../../features/smart_builder/presentation/cubit/smart_builder_cubit.dart';
 import '../../features/hardware_explorer/presentation/cubit/hardware_detail_cubit.dart';
 import '../../features/hardware_explorer/presentation/cubit/hardware_explorer_cubit.dart';
 import '../network/api_client.dart';
@@ -265,5 +272,27 @@ Future<void> initDependencies() async {
   );
   sl.registerFactory<HardwareDetailCubit>(
     () => HardwareDetailCubit(repository: sl<HardwareExplorerRepository>()),
+  );
+
+  // Smart Builder Feature (Sub-phase G)
+  sl.registerLazySingleton<SmartBuilderRemoteDataSource>(
+    () => SmartBuilderRemoteDataSourceImpl(apiClient: sl<ApiClient>()),
+  );
+  sl.registerLazySingleton<SmartBuilderRepository>(
+    () => SmartBuilderRepositoryImpl(
+      remoteDataSource: sl<SmartBuilderRemoteDataSource>(),
+    ),
+  );
+  sl.registerFactory<SmartBuilderCubit>(
+    () => SmartBuilderCubit(repository: sl<SmartBuilderRepository>()),
+  );
+  sl.registerFactory<CompatiblePickerCubit>(
+    () => CompatiblePickerCubit(repository: sl<SmartBuilderRepository>()),
+  );
+  sl.registerFactory<ReportCubit>(
+    () => ReportCubit(repository: sl<SmartBuilderRepository>()),
+  );
+  sl.registerFactory<CompareBuildsCubit>(
+    () => CompareBuildsCubit(repository: sl<SmartBuilderRepository>()),
   );
 }

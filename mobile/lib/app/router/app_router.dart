@@ -19,6 +19,9 @@ import '../../features/catalog/presentation/screens/catalog_screen.dart';
 import '../../features/catalog/presentation/screens/product_details_screen.dart';
 import '../../features/hardware_explorer/presentation/pages/hardware_detail_page.dart';
 import '../../features/hardware_explorer/presentation/pages/hardware_explorer_page.dart';
+import '../../features/smart_builder/presentation/pages/build_report_page.dart';
+import '../../features/smart_builder/presentation/pages/compare_builds_page.dart';
+import '../../features/smart_builder/presentation/pages/smart_builder_page.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/nexus/chat/domain/entities/conversation_entity.dart';
 import '../../features/nexus/chat/presentation/pages/nexus_chat_room_page.dart';
@@ -135,6 +138,52 @@ class AppRouter {
           final type = state.pathParameters['type'] ?? 'cpu';
           final slug = state.pathParameters['slug'] ?? '';
           return HardwareDetailPage(typeCode: type, slug: slug);
+        },
+      ),
+
+      // Smart Builder & Suitability Report Routes (Sub-phase G)
+      GoRoute(
+        path: '/smart-builder',
+        builder: (context, state) => const SmartBuilderPage(),
+      ),
+      GoRoute(
+        path: '/smart-builder/report',
+        builder: (context, state) {
+          final extra = state.extra is Map
+              ? Map<String, dynamic>.from(state.extra as Map)
+              : const <String, dynamic>{};
+          final rawIds = extra['componentIds'];
+          final componentIds = rawIds is List
+              ? rawIds.whereType<int>().toList()
+              : const <int>[];
+          final workloadCode = extra['workloadCode'] as String?;
+          final shareToken = state.uri.queryParameters['share_token'] ??
+              (extra['shareToken'] as String?);
+          return BuildReportPage(
+            componentIds: componentIds,
+            workloadCode: workloadCode,
+            shareToken: shareToken,
+          );
+        },
+      ),
+      GoRoute(
+        path: '/smart-builder/compare',
+        builder: (context, state) {
+          final extra = state.extra is Map
+              ? Map<String, dynamic>.from(state.extra as Map)
+              : const <String, dynamic>{};
+          final buildA = extra['buildAIds'] is List
+              ? (extra['buildAIds'] as List).whereType<int>().toList()
+              : const <int>[];
+          final buildB = extra['buildBIds'] is List
+              ? (extra['buildBIds'] as List).whereType<int>().toList()
+              : const <int>[];
+          final workloadCode = extra['workloadCode'] as String?;
+          return CompareBuildsPage(
+            buildAIds: buildA,
+            buildBIds: buildB,
+            workloadCode: workloadCode,
+          );
         },
       ),
 
