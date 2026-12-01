@@ -9,6 +9,7 @@ use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\CheckoutController;
 use App\Http\Controllers\Api\V1\CompareController;
 use App\Http\Controllers\Api\V1\DeviceTokenController;
+use App\Http\Controllers\Api\V1\Hardware\BuilderCompatibilityController;
 use App\Http\Controllers\Api\V1\Hardware\HardwareExplorerController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\HomeController;
@@ -78,6 +79,8 @@ Route::prefix('v1')->group(function () {
     // PC Builder Configurator
     Route::prefix('builder')->group(function () {
         Route::get('/components', [PcBuilderController::class, 'components'])->name('api.v1.builder.components');
+        Route::get('/components/{type}', [BuilderCompatibilityController::class, 'components'])->name('api.v1.builder.components.by-type');
+        Route::post('/check', [BuilderCompatibilityController::class, 'check'])->name('api.v1.builder.check');
         Route::post('/validate', [PcBuilderController::class, 'validateBuild'])->name('api.v1.builder.validate');
         Route::post('/save', [PcBuilderController::class, 'saveBuild'])->name('api.v1.builder.save');
         Route::get('/rig/{code}', [PcBuilderController::class, 'show'])->name('api.v1.builder.show');
