@@ -5,6 +5,8 @@ namespace App\Providers;
 use App\Models\NexusConversation;
 use App\Models\NexusDeal;
 use App\Models\NexusMeetup;
+use App\Modules\HardwareCatalog\Models\HardwareComponent;
+use App\Modules\HardwareCatalog\Observers\HardwareComponentObserver;
 use App\Policies\NexusConversationPolicy;
 use App\Policies\NexusDealPolicy;
 use App\Policies\NexusMeetupPolicy;
@@ -36,5 +38,7 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('nexus-messages', function (Request $request) {
             return Limit::perMinute(30)->by($request->user()?->id ?: $request->ip());
         });
+
+        HardwareComponent::observe(HardwareComponentObserver::class);
     }
 }
