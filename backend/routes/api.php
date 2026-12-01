@@ -7,8 +7,16 @@ use App\Http\Controllers\Api\V1\CartController;
 use App\Http\Controllers\Api\V1\CategoryController;
 use App\Http\Controllers\Api\V1\CheckoutController;
 use App\Http\Controllers\Api\V1\CompareController;
+use App\Http\Controllers\Api\V1\DeviceTokenController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\HomeController;
+use App\Http\Controllers\Api\V1\Nexus\NexusConversationController;
+use App\Http\Controllers\Api\V1\Nexus\NexusDealController;
+use App\Http\Controllers\Api\V1\Nexus\NexusListingController;
+use App\Http\Controllers\Api\V1\Nexus\NexusMeetupController;
+use App\Http\Controllers\Api\V1\Nexus\NexusMessageController;
+use App\Http\Controllers\Api\V1\Nexus\NexusOfferController;
+use App\Http\Controllers\Api\V1\Nexus\NexusTrustController;
 use App\Http\Controllers\Api\V1\NotificationController;
 use App\Http\Controllers\Api\V1\OrderController;
 use App\Http\Controllers\Api\V1\PcBuilderController;
@@ -115,5 +123,71 @@ Route::prefix('v1')->group(function () {
 
         // Saved PC Builds
         Route::get('/builder/saved', [PcBuilderController::class, 'savedBuilds'])->name('api.v1.builder.saved');
+
+        // Nexus P2P Marketplace (Authenticated)
+        Route::prefix('nexus')->group(function () {
+            Route::get('/my-listings', [NexusListingController::class, 'myListings'])->name('api.v1.nexus.my-listings');
+            Route::get('/bookmarks', [NexusListingController::class, 'bookmarks'])->name('api.v1.nexus.bookmarks');
+            Route::post('/listings', [NexusListingController::class, 'store'])->name('api.v1.nexus.listings.store');
+            Route::put('/listings/{listing}', [NexusListingController::class, 'update'])->name('api.v1.nexus.listings.update');
+            Route::delete('/listings/{listing}', [NexusListingController::class, 'destroy'])->name('api.v1.nexus.listings.destroy');
+            Route::patch('/listings/{listing}/sold', [NexusListingController::class, 'markAsSold'])->name('api.v1.nexus.listings.sold');
+            Route::post('/listings/{listing}/bookmark', [NexusListingController::class, 'toggleBookmark'])->name('api.v1.nexus.listings.bookmark');
+
+            Route::get('/listings/{listing}/offers', [NexusOfferController::class, 'indexForListing'])->name('api.v1.nexus.listings.offers.index');
+            Route::post('/listings/{listing}/offers', [NexusOfferController::class, 'store'])->name('api.v1.nexus.listings.offers.store');
+            Route::get('/my-offers', [NexusOfferController::class, 'myOffers'])->name('api.v1.nexus.my-offers');
+            Route::patch('/offers/{offer}/accept', [NexusOfferController::class, 'accept'])->name('api.v1.nexus.offers.accept');
+            Route::post('/offers/{offer}/accept', [NexusOfferController::class, 'accept'])->name('api.v1.nexus.offers.accept.post');
+            Route::patch('/offers/{offer}/reject', [NexusOfferController::class, 'reject'])->name('api.v1.nexus.offers.reject');
+            Route::post('/offers/{offer}/decline', [NexusOfferController::class, 'decline'])->name('api.v1.nexus.offers.decline');
+            Route::post('/offers/{offer}/counter', [NexusOfferController::class, 'counter'])->name('api.v1.nexus.offers.counter');
+            Route::patch('/offers/{offer}/withdraw', [NexusOfferController::class, 'withdraw'])->name('api.v1.nexus.offers.withdraw');
+
+            // Nexus Chat & Conversations
+            Route::get('/conversations', [NexusConversationController::class, 'index'])->name('api.v1.nexus.conversations.index');
+            Route::post('/conversations', [NexusConversationController::class, 'store'])->name('api.v1.nexus.conversations.store');
+            Route::get('/conversations/unread-count', [NexusConversationController::class, 'unreadCount'])->name('api.v1.nexus.conversations.unread-count');
+            Route::get('/conversations/{conversation}', [NexusConversationController::class, 'show'])->name('api.v1.nexus.conversations.show');
+            Route::patch('/conversations/{conversation}/read', [NexusConversationController::class, 'markRead'])->name('api.v1.nexus.conversations.read');
+            Route::post('/conversations/{conversation}/typing', [NexusConversationController::class, 'typing'])->name('api.v1.nexus.conversations.typing');
+            Route::post('/conversations/{conversation}/offers', [NexusOfferController::class, 'storeInConversation'])->name('api.v1.nexus.conversations.offers.store');
+
+            // Nexus Deals
+            Route::get('/deals/{deal}', [NexusDealController::class, 'show'])->name('api.v1.nexus.deals.show');
+            Route::post('/deals/{deal}/cancel', [NexusDealController::class, 'cancel'])->name('api.v1.nexus.deals.cancel');
+            Route::post('/deals/{deal}/arrived', [NexusDealController::class, 'arrived'])->name('api.v1.nexus.deals.arrived');
+            Route::post('/deals/{deal}/handshake', [NexusDealController::class, 'handshake'])->name('api.v1.nexus.deals.handshake');
+            Route::post('/deals/{deal}/complete', [NexusDealController::class, 'complete'])->name('api.v1.nexus.deals.complete');
+
+            // Nexus Meetups
+            Route::post('/deals/{deal}/meetups', [NexusMeetupController::class, 'store'])->name('api.v1.nexus.deals.meetups.store');
+            Route::post('/meetups/{meetup}/accept', [NexusMeetupController::class, 'accept'])->name('api.v1.nexus.meetups.accept');
+            Route::post('/meetups/{meetup}/decline', [NexusMeetupController::class, 'decline'])->name('api.v1.nexus.meetups.decline');
+
+            // Nexus Trust, Reviews, Block & Reports
+            Route::post('/deals/{deal}/reviews', [NexusTrustController::class, 'storeReview'])->name('api.v1.nexus.deals.reviews.store');
+            Route::post('/users/{user}/block', [NexusTrustController::class, 'block'])->name('api.v1.nexus.users.block');
+            Route::delete('/users/{user}/block', [NexusTrustController::class, 'unblock'])->name('api.v1.nexus.users.unblock');
+            Route::post('/reports', [NexusTrustController::class, 'storeReport'])->name('api.v1.nexus.reports.store');
+
+            Route::get('/conversations/{conversation}/messages', [NexusMessageController::class, 'index'])->name('api.v1.nexus.messages.index');
+            Route::post('/conversations/{conversation}/messages', [NexusMessageController::class, 'store'])
+                ->middleware('throttle:nexus-messages')
+                ->name('api.v1.nexus.messages.store');
+        });
+
+        // Device Push Tokens
+        Route::post('/devices', [DeviceTokenController::class, 'store'])->name('api.v1.devices.store');
+        Route::delete('/devices', [DeviceTokenController::class, 'destroy'])->name('api.v1.devices.destroy');
+    });
+
+    // Nexus P2P Marketplace (Public)
+    Route::prefix('nexus')->group(function () {
+        Route::get('/listings', [NexusListingController::class, 'index'])->name('api.v1.nexus.listings.index');
+        Route::get('/listings/{id_or_slug}', [NexusListingController::class, 'show'])->name('api.v1.nexus.listings.show');
+        Route::get('/safe-spots', [NexusMeetupController::class, 'safeSpots'])->name('api.v1.nexus.safe-spots.index');
+        Route::get('/users/{user}/reviews', [NexusTrustController::class, 'userReviews'])->name('api.v1.nexus.users.reviews');
+        Route::get('/users/{user}', [NexusTrustController::class, 'showProfile'])->name('api.v1.nexus.users.show');
     });
 });

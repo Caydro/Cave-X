@@ -2,6 +2,16 @@
 
 namespace App\Providers;
 
+use App\Models\NexusConversation;
+use App\Models\NexusDeal;
+use App\Models\NexusMeetup;
+use App\Policies\NexusConversationPolicy;
+use App\Policies\NexusDealPolicy;
+use App\Policies\NexusMeetupPolicy;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +29,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Gate::policy(NexusConversation::class, NexusConversationPolicy::class);
+        Gate::policy(NexusDeal::class, NexusDealPolicy::class);
+        Gate::policy(NexusMeetup::class, NexusMeetupPolicy::class);
+
+        RateLimiter::for('nexus-messages', function (Request $request) {
+            return Limit::perMinute(30)->by($request->user()?->id ?: $request->ip());
+        });
     }
 }

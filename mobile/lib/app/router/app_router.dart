@@ -18,6 +18,17 @@ import '../../features/notifications/presentation/screens/notifications_screen.d
 import '../../features/catalog/presentation/screens/catalog_screen.dart';
 import '../../features/catalog/presentation/screens/product_details_screen.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
+import '../../features/nexus/chat/domain/entities/conversation_entity.dart';
+import '../../features/nexus/chat/presentation/pages/nexus_chat_room_page.dart';
+import '../../features/nexus/chat/presentation/pages/nexus_inbox_page.dart';
+import '../../features/nexus/listings/presentation/pages/create_listing_page.dart';
+import '../../features/nexus/listings/presentation/pages/listing_detail_page.dart';
+import '../../features/nexus/listings/presentation/pages/my_listings_page.dart';
+import '../../features/nexus/listings/presentation/pages/nexus_feed_page.dart';
+import '../../features/nexus/meetup/domain/entities/meetup_entity.dart';
+import '../../features/nexus/meetup/presentation/pages/nexus_location_picker_page.dart';
+import '../../features/nexus/meetup/presentation/pages/nexus_meetup_detail_page.dart';
+import '../../features/nexus/profile/presentation/pages/seller_profile_page.dart';
 import '../../features/pc_builder/presentation/screens/pc_builder_screen.dart';
 import '../../features/profile/presentation/screens/addresses_screen.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
@@ -108,6 +119,69 @@ class AppRouter {
         builder: (context, state) => const SavedBuildsScreen(),
       ),
 
+      // Nexus P2P Marketplace Routes
+      GoRoute(
+        path: '/nexus/create',
+        builder: (context, state) => const CreateListingPage(),
+      ),
+      GoRoute(
+        path: '/nexus/my-listings',
+        builder: (context, state) => const MyListingsPage(),
+      ),
+      GoRoute(
+        path: '/nexus/listings/:id',
+        builder: (context, state) {
+          final id = int.tryParse(state.pathParameters['id'] ?? '') ?? 0;
+          return ListingDetailPage(listingId: id);
+        },
+      ),
+      GoRoute(
+        path: '/nexus/inbox',
+        builder: (context, state) => const NexusInboxPage(),
+      ),
+      GoRoute(
+        path: '/nexus/chat/:id',
+        builder: (context, state) {
+          final id = int.tryParse(state.pathParameters['id'] ?? '') ?? 0;
+          final extra = state.extra;
+          return NexusChatRoomPage(
+            conversationId: id,
+            initialConversation:
+                extra is ConversationEntity ? extra : null,
+          );
+        },
+      ),
+      GoRoute(
+        path: '/nexus/location-picker',
+        builder: (context, state) {
+          final extra = state.extra;
+          final queryDealId =
+              int.tryParse(state.uri.queryParameters['dealId'] ?? '');
+          final dealId = extra is int ? extra : (queryDealId ?? 0);
+          return NexusLocationPickerPage(dealId: dealId);
+        },
+      ),
+      GoRoute(
+        path: '/nexus/meetup/:dealId',
+        builder: (context, state) {
+          final dealId =
+              int.tryParse(state.pathParameters['dealId'] ?? '') ?? 0;
+          final extra = state.extra;
+          return NexusMeetupDetailPage(
+            dealId: dealId,
+            initialMeetup: extra is MeetupEntity ? extra : null,
+          );
+        },
+      ),
+      GoRoute(
+        path: '/nexus/seller/:userId',
+        builder: (context, state) {
+          final userId =
+              int.tryParse(state.pathParameters['userId'] ?? '') ?? 0;
+          return SellerProfilePage(userId: userId);
+        },
+      ),
+
       // App Main Shell
       ShellRoute(
         navigatorKey: _shellNavigatorKey,
@@ -126,6 +200,10 @@ class AppRouter {
           GoRoute(
             path: '/pc-builder',
             builder: (context, state) => const PcBuilderScreen(),
+          ),
+          GoRoute(
+            path: '/nexus',
+            builder: (context, state) => const NexusFeedPage(),
           ),
           GoRoute(
             path: '/cart',
@@ -150,8 +228,9 @@ class ScaffoldWithNavBar extends StatelessWidget {
     final location = GoRouterState.of(context).uri.path;
     if (location.startsWith('/catalog')) return 1;
     if (location.startsWith('/pc-builder')) return 2;
-    if (location.startsWith('/cart')) return 3;
-    if (location.startsWith('/profile')) return 4;
+    if (location.startsWith('/nexus')) return 3;
+    if (location.startsWith('/cart')) return 4;
+    if (location.startsWith('/profile')) return 5;
     return 0;
   }
 
@@ -167,9 +246,12 @@ class ScaffoldWithNavBar extends StatelessWidget {
         context.go('/pc-builder');
         break;
       case 3:
-        context.go('/cart');
+        context.go('/nexus');
         break;
       case 4:
+        context.go('/cart');
+        break;
+      case 5:
         context.go('/profile');
         break;
     }
@@ -200,6 +282,11 @@ class ScaffoldWithNavBar extends StatelessWidget {
                 icon: Icon(Icons.memory_outlined),
                 activeIcon: Icon(Icons.memory),
                 label: 'Builder',
+              ),
+              const BottomNavigationBarItem(
+                icon: Icon(Icons.hub_outlined),
+                activeIcon: Icon(Icons.hub),
+                label: 'Nexus',
               ),
               BottomNavigationBarItem(
                 icon: Badge(

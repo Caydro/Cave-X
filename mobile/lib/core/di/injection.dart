@@ -26,6 +26,35 @@ import '../../features/pc_builder/data/datasources/builder_remote_data_source.da
 import '../../features/pc_builder/data/repositories/builder_repository_impl.dart';
 import '../../features/pc_builder/domain/repositories/builder_repository.dart';
 import '../../features/pc_builder/presentation/cubit/builder_cubit.dart';
+import '../../features/nexus/chat/data/datasources/chat_remote_datasource.dart';
+import '../../features/nexus/chat/data/repositories/chat_repository_impl.dart';
+import '../../features/nexus/chat/domain/repositories/chat_repository.dart';
+import '../../features/nexus/chat/presentation/cubit/chat_cubit.dart';
+import '../../features/nexus/chat/presentation/cubit/conversations_cubit.dart';
+import '../../features/nexus/deals/data/datasources/deals_remote_datasource.dart';
+import '../../features/nexus/deals/data/repositories/deals_repository_impl.dart';
+import '../../features/nexus/deals/domain/repositories/deals_repository.dart';
+import '../../features/nexus/deals/presentation/cubit/deal_cubit.dart';
+import '../../features/nexus/deals/presentation/cubit/offer_cubit.dart';
+import '../../features/nexus/listings/data/datasources/listings_remote_datasource.dart';
+import '../../features/nexus/listings/data/repositories/listings_repository_impl.dart';
+import '../../features/nexus/listings/domain/repositories/listings_repository.dart';
+import '../../features/nexus/listings/presentation/cubit/create_listing_cubit.dart';
+import '../../features/nexus/listings/presentation/cubit/listing_detail_cubit.dart';
+import '../../features/nexus/listings/presentation/cubit/listings_feed_cubit.dart';
+import '../../features/nexus/listings/presentation/cubit/my_listings_cubit.dart';
+import '../../features/nexus/meetup/data/datasources/meetup_remote_datasource.dart';
+import '../../features/nexus/meetup/data/repositories/meetup_repository_impl.dart';
+import '../../features/nexus/meetup/domain/repositories/meetup_repository.dart';
+import '../../features/nexus/meetup/presentation/cubit/meetup_cubit.dart';
+import '../../features/nexus/profile/data/datasources/seller_profile_remote_datasource.dart';
+import '../../features/nexus/profile/data/repositories/seller_profile_repository_impl.dart';
+import '../../features/nexus/profile/domain/repositories/seller_profile_repository.dart';
+import '../../features/nexus/profile/presentation/cubit/seller_profile_cubit.dart';
+import '../../features/nexus/reviews/data/datasources/reviews_remote_datasource.dart';
+import '../../features/nexus/reviews/data/repositories/reviews_repository_impl.dart';
+import '../../features/nexus/reviews/domain/repositories/reviews_repository.dart';
+import '../../features/nexus/reviews/presentation/cubit/review_cubit.dart';
 import '../network/api_client.dart';
 import '../storage/secure_storage_service.dart';
 
@@ -119,5 +148,101 @@ Future<void> initDependencies() async {
   );
   sl.registerLazySingleton<BuilderCubit>(
     () => BuilderCubit(repository: sl<BuilderRepository>()),
+  );
+
+  // Nexus P2P Listings Feature
+  sl.registerLazySingleton<ListingsRemoteDataSource>(
+    () => ListingsRemoteDataSourceImpl(apiClient: sl<ApiClient>()),
+  );
+  sl.registerLazySingleton<ListingsRepository>(
+    () => ListingsRepositoryImpl(
+      remoteDataSource: sl<ListingsRemoteDataSource>(),
+    ),
+  );
+  sl.registerFactory<ListingsFeedCubit>(
+    () => ListingsFeedCubit(repository: sl<ListingsRepository>()),
+  );
+  sl.registerFactory<ListingDetailCubit>(
+    () => ListingDetailCubit(repository: sl<ListingsRepository>()),
+  );
+  sl.registerFactory<CreateListingCubit>(
+    () => CreateListingCubit(repository: sl<ListingsRepository>()),
+  );
+  sl.registerFactory<MyListingsCubit>(
+    () => MyListingsCubit(repository: sl<ListingsRepository>()),
+  );
+
+  // Nexus P2P Chat & Inbox Feature
+  sl.registerLazySingleton<ChatRemoteDataSource>(
+    () => ChatRemoteDataSourceImpl(apiClient: sl<ApiClient>()),
+  );
+  sl.registerLazySingleton<ChatRepository>(
+    () => ChatRepositoryImpl(
+      remoteDataSource: sl<ChatRemoteDataSource>(),
+    ),
+  );
+  sl.registerFactory<ConversationsCubit>(
+    () => ConversationsCubit(repository: sl<ChatRepository>()),
+  );
+  sl.registerFactory<ChatCubit>(
+    () => ChatCubit(repository: sl<ChatRepository>()),
+  );
+
+  // Nexus P2P Offers & Deals Feature
+  sl.registerLazySingleton<DealsRemoteDataSource>(
+    () => DealsRemoteDataSourceImpl(apiClient: sl<ApiClient>()),
+  );
+  sl.registerLazySingleton<DealsRepository>(
+    () => DealsRepositoryImpl(
+      remoteDataSource: sl<DealsRemoteDataSource>(),
+    ),
+  );
+  sl.registerFactory<OfferCubit>(
+    () => OfferCubit(repository: sl<DealsRepository>()),
+  );
+  sl.registerFactory<DealCubit>(
+    () => DealCubit(repository: sl<DealsRepository>()),
+  );
+
+  // Nexus P2P Meetup & Handshake Feature
+  sl.registerLazySingleton<MeetupRemoteDataSource>(
+    () => MeetupRemoteDataSourceImpl(apiClient: sl<ApiClient>()),
+  );
+  sl.registerLazySingleton<MeetupRepository>(
+    () => MeetupRepositoryImpl(
+      remoteDataSource: sl<MeetupRemoteDataSource>(),
+    ),
+  );
+  sl.registerFactory<MeetupCubit>(
+    () => MeetupCubit(repository: sl<MeetupRepository>()),
+  );
+
+  // Nexus P2P Reviews Feature
+  sl.registerLazySingleton<ReviewsRemoteDataSource>(
+    () => ReviewsRemoteDataSourceImpl(apiClient: sl<ApiClient>()),
+  );
+  sl.registerLazySingleton<ReviewsRepository>(
+    () => ReviewsRepositoryImpl(
+      remoteDataSource: sl<ReviewsRemoteDataSource>(),
+    ),
+  );
+  sl.registerFactory<ReviewCubit>(
+    () => ReviewCubit(repository: sl<ReviewsRepository>()),
+  );
+
+  // Nexus P2P Seller Profile, Block & Report Feature
+  sl.registerLazySingleton<SellerProfileRemoteDataSource>(
+    () => SellerProfileRemoteDataSourceImpl(apiClient: sl<ApiClient>()),
+  );
+  sl.registerLazySingleton<SellerProfileRepository>(
+    () => SellerProfileRepositoryImpl(
+      remoteDataSource: sl<SellerProfileRemoteDataSource>(),
+    ),
+  );
+  sl.registerFactory<SellerProfileCubit>(
+    () => SellerProfileCubit(
+      repository: sl<SellerProfileRepository>(),
+      reviewsRepository: sl<ReviewsRepository>(),
+    ),
   );
 }
