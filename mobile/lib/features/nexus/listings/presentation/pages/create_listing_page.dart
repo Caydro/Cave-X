@@ -34,7 +34,6 @@ class _PickedPhoto {
 
   _PickedPhoto({
     required this.localPath,
-    this.uploadedUrl,
     this.isUploading = false,
   });
 }
