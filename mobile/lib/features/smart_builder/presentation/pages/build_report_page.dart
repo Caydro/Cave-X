@@ -773,6 +773,7 @@ class _UpgradeCard extends StatelessWidget {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primaryCyan,
                   foregroundColor: AppColors.onPrimary,
+                  minimumSize: const Size(0, 38),
                   padding: const EdgeInsetsDirectional.symmetric(
                     horizontal: 14,
                     vertical: 8,

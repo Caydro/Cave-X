@@ -606,6 +606,7 @@ class _HardwareExplorerPageState extends State<HardwareExplorerPage> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primaryCyan,
                 foregroundColor: AppColors.onPrimary,
+                minimumSize: const Size(88, 40),
               ),
               child: const Text(
                 'Compare',

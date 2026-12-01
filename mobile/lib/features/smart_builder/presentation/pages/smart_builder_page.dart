@@ -294,6 +294,7 @@ class _SmartBuilderView extends StatelessWidget {
                     style: OutlinedButton.styleFrom(
                       foregroundColor: AppColors.textPrimary,
                       side: const BorderSide(color: AppColors.borderSubtle),
+                      minimumSize: const Size(0, 48),
                       padding: const EdgeInsetsDirectional.symmetric(
                         horizontal: 14,
                         vertical: 14,
@@ -394,6 +395,9 @@ class _SmartBuilderView extends StatelessWidget {
                   child: const Text('Cancel'),
                 ),
                 ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: const Size(88, 42),
+                  ),
                   onPressed: () {
                     final name = controller.text.trim();
                     if (name.isEmpty) return;
