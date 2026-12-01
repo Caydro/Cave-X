@@ -1,8 +1,10 @@
 import '../../../hardware_explorer/domain/entities/hardware_component_entity.dart';
 import '../../domain/entities/build_comparison_entity.dart';
 import '../../domain/entities/build_report_entity.dart';
+import '../../domain/entities/laptop_entity.dart';
 import '../../domain/entities/saved_user_build_entity.dart';
 import '../../domain/entities/smart_compatibility_entity.dart';
+import '../../domain/entities/software_compatibility_entity.dart';
 import '../../domain/repositories/smart_builder_repository.dart';
 import '../datasources/smart_builder_remote_datasource.dart';
 
@@ -40,12 +42,14 @@ class SmartBuilderRepositoryImpl implements SmartBuilderRepository {
   @override
   Future<BuildReportEntity> generateReport({
     required List<int> componentIds,
+    int? laptopConfigurationId,
     String? workloadCode,
     String locale = 'en',
     bool forceRefresh = false,
   }) {
     return remoteDataSource.generateReport(
       componentIds: componentIds,
+      laptopConfigurationId: laptopConfigurationId,
       workloadCode: workloadCode,
       locale: locale,
       forceRefresh: forceRefresh,
@@ -118,5 +122,63 @@ class SmartBuilderRepositoryImpl implements SmartBuilderRepository {
   @override
   Future<void> deleteBuild({required int buildId}) {
     return remoteDataSource.deleteBuild(buildId: buildId);
+  }
+
+  @override
+  Future<PaginatedLaptopsEntity> getLaptops({
+    String? category,
+    int? ramGb,
+    int? minRefreshHz,
+    double? maxWeightKg,
+    String? searchQuery,
+    int? manufacturerId,
+    String? cursor,
+    int limit = 20,
+  }) {
+    return remoteDataSource.getLaptops(
+      category: category,
+      ramGb: ramGb,
+      minRefreshHz: minRefreshHz,
+      maxWeightKg: maxWeightKg,
+      searchQuery: searchQuery,
+      manufacturerId: manufacturerId,
+      cursor: cursor,
+      limit: limit,
+    );
+  }
+
+  @override
+  Future<LaptopModelEntity> getLaptopDetail({required String slug}) {
+    return remoteDataSource.getLaptopDetail(slug: slug);
+  }
+
+  @override
+  Future<PaginatedSoftwareTitlesEntity> getSoftwareTitles({
+    String? kind,
+    String? searchQuery,
+    String? cursor,
+    int limit = 20,
+  }) {
+    return remoteDataSource.getSoftwareTitles(
+      kind: kind,
+      searchQuery: searchQuery,
+      cursor: cursor,
+      limit: limit,
+    );
+  }
+
+  @override
+  Future<CanIRunResultEntity> checkCanIRun({
+    List<int> componentIds = const [],
+    int? laptopConfigurationId,
+    int? softwareId,
+    String? searchQuery,
+  }) {
+    return remoteDataSource.checkCanIRun(
+      componentIds: componentIds,
+      laptopConfigurationId: laptopConfigurationId,
+      softwareId: softwareId,
+      searchQuery: searchQuery,
+    );
   }
 }

@@ -17,11 +17,12 @@ class ReportCubit extends Cubit<ReportState> {
 
   Future<void> generateReport({
     required List<int> componentIds,
+    int? laptopConfigurationId,
     String? workloadCode,
     String locale = 'en',
     bool forceRefresh = false,
   }) async {
-    if (componentIds.isEmpty) {
+    if (componentIds.isEmpty && laptopConfigurationId == null) {
       emit(const ReportError(message: 'Select at least one component first.'));
       return;
     }
@@ -30,6 +31,7 @@ class ReportCubit extends Cubit<ReportState> {
     try {
       final report = await repository.generateReport(
         componentIds: componentIds,
+        laptopConfigurationId: laptopConfigurationId,
         workloadCode: workloadCode,
         locale: locale,
         forceRefresh: forceRefresh,

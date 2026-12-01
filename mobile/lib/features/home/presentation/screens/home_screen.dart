@@ -130,6 +130,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
                 // Smart Builder & Suitability Advisor Callout
                 _buildSmartBuilderCallout(context),
+                const SizedBox(height: 12),
+
+                // Phase 2 Quick Tools: Laptop Finder & Can I Run It?
+                _buildPhase2ToolsRow(context),
                 const SizedBox(height: 20),
 
                 BlocBuilder<CatalogCubit, CatalogState>(
@@ -600,6 +604,88 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
             const Icon(Icons.chevron_right, color: AppColors.primaryCyan),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPhase2ToolsRow(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: _buildQuickToolCard(
+            context: context,
+            icon: Icons.laptop_mac,
+            title: 'Laptop Finder',
+            subtitle: 'Compare mobile rigs',
+            onTap: () => context.push('/laptop-finder'),
+          ),
+        ),
+        const SizedBox(width: 10),
+        Expanded(
+          child: _buildQuickToolCard(
+            context: context,
+            icon: Icons.videogame_asset_outlined,
+            title: 'Can I Run It?',
+            subtitle: 'Games & app check',
+            onTap: () => context.push('/can-i-run'),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildQuickToolCard({
+    required BuildContext context,
+    required IconData icon,
+    required String title,
+    required String subtitle,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(12),
+      child: Container(
+        padding: const EdgeInsetsDirectional.all(12),
+        decoration: BoxDecoration(
+          color: AppColors.surfaceCard,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: AppColors.borderSubtle),
+        ),
+        child: Row(
+          children: [
+            Container(
+              padding: const EdgeInsetsDirectional.all(8),
+              decoration: BoxDecoration(
+                color: AppColors.primaryCyan.withAlpha(20),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: Icon(icon, color: AppColors.primaryCyan, size: 20),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+                  Text(
+                    subtitle,
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       ),

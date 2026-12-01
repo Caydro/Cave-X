@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:cave_x/core/config/app_config.dart';
 import 'package:cave_x/core/di/injection.dart';
 import 'package:cave_x/core/theme/app_colors.dart';
 import 'package:cave_x/core/widgets/cyber_snackbar.dart';
@@ -13,12 +15,14 @@ import '../widgets/wattage_headroom_bar.dart';
 
 class BuildReportPage extends StatelessWidget {
   final List<int>? componentIds;
+  final int? laptopConfigurationId;
   final String? workloadCode;
   final String? shareToken;
 
   const BuildReportPage({
     super.key,
     this.componentIds,
+    this.laptopConfigurationId,
     this.workloadCode,
     this.shareToken,
   });
@@ -34,6 +38,7 @@ class BuildReportPage extends StatelessWidget {
         } else {
           cubit.generateReport(
             componentIds: componentIds ?? const [],
+            laptopConfigurationId: laptopConfigurationId,
             workloadCode: workloadCode,
             locale: locale,
           );
@@ -66,21 +71,32 @@ class _BuildReportView extends StatelessWidget {
           BlocBuilder<ReportCubit, ReportState>(
             builder: (context, state) {
               if (state is! ReportLoaded) return const SizedBox.shrink();
-              return IconButton(
-                tooltip: 'Share Report Link',
-                icon: const Icon(Icons.share_outlined,
-                    color: AppColors.primaryCyan),
-                onPressed: () {
-                  final token = state.report.shareToken ??
-                      state.report.meta.buildHash;
-                  Clipboard.setData(ClipboardData(text: token));
-                  CyberSnackBar.showSuccess(
-                    context: context,
-                    title: 'Report link copied to clipboard',
-                    actionLabel: 'OK',
-                    onAction: () {},
-                  );
-                },
+              return Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  IconButton(
+                    tooltip: 'Export / Print Report',
+                    icon: const Icon(Icons.print_outlined,
+                        color: AppColors.primaryCyan),
+                    onPressed: () => _exportReport(context, state.report),
+                  ),
+                  IconButton(
+                    tooltip: 'Share Report Link',
+                    icon: const Icon(Icons.share_outlined,
+                        color: AppColors.primaryCyan),
+                    onPressed: () {
+                      final token = state.report.shareToken ??
+                          state.report.meta.buildHash;
+                      Clipboard.setData(ClipboardData(text: token));
+                      CyberSnackBar.showSuccess(
+                        context: context,
+                        title: 'Report link copied to clipboard',
+                        actionLabel: 'OK',
+                        onAction: () {},
+                      );
+                    },
+                  ),
+                ],
               );
             },
           ),
@@ -329,7 +345,69 @@ class _ReportBody extends StatelessWidget {
             ),
           ),
         ],
+        const SizedBox(height: 20),
+        SizedBox(
+          width: double.infinity,
+          child: OutlinedButton.icon(
+            onPressed: () => _exportReport(context, report),
+            icon: const Icon(Icons.print_outlined),
+            label: const Text('Export / Print Report'),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: AppColors.primaryCyan,
+              side: const BorderSide(color: AppColors.primaryCyan),
+              padding: const EdgeInsetsDirectional.symmetric(vertical: 14),
+              textStyle: const TextStyle(fontWeight: FontWeight.w800),
+            ),
+          ),
+        ),
       ],
+    );
+  }
+}
+
+Future<void> _exportReport(
+    BuildContext context, BuildReportEntity report) async {
+  final token = report.shareToken;
+  if (token == null || token.isEmpty) {
+    final fallback = report.meta.buildHash;
+    await Clipboard.setData(ClipboardData(text: fallback));
+    if (!context.mounted) return;
+    CyberSnackBar.showSuccess(
+      context: context,
+      title: 'Share token unavailable — build hash copied to clipboard',
+      actionLabel: 'OK',
+      onAction: () {},
+    );
+    return;
+  }
+
+  final base = AppConfig.instance.apiBaseUrl.endsWith('/')
+      ? AppConfig.instance.apiBaseUrl.substring(
+          0, AppConfig.instance.apiBaseUrl.length - 1)
+      : AppConfig.instance.apiBaseUrl;
+  final locale = Localizations.localeOf(context).languageCode;
+  final exportUrl = '$base/builder/reports/$token/export?locale=$locale';
+  final uri = Uri.tryParse(exportUrl);
+
+  var launched = false;
+  if (uri != null) {
+    try {
+      if (await canLaunchUrl(uri)) {
+        launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
+      }
+    } catch (_) {
+      launched = false;
+    }
+  }
+
+  if (!launched) {
+    await Clipboard.setData(ClipboardData(text: exportUrl));
+    if (!context.mounted) return;
+    CyberSnackBar.showSuccess(
+      context: context,
+      title: 'Export URL copied to clipboard',
+      actionLabel: 'OK',
+      onAction: () {},
     );
   }
 }

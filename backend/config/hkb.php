@@ -12,6 +12,13 @@ return [
     */
     'scoring_version' => (int) env('HKB_SCORING_VERSION', 1),
     'ruleset_version' => (int) env('HKB_RULESET_VERSION', 1),
+    'search_driver' => env('HKB_SEARCH_DRIVER', 'mysql'),
+
+    'meilisearch' => [
+        'host' => env('MEILISEARCH_HOST', 'http://127.0.0.1:7700'),
+        'key' => env('MEILISEARCH_KEY'),
+        'index' => env('HKB_MEILISEARCH_INDEX', 'hardware_components'),
+    ],
 
     /*
     |--------------------------------------------------------------------------

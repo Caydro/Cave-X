@@ -12,6 +12,8 @@ use App\Http\Controllers\Api\V1\DeviceTokenController;
 use App\Http\Controllers\Api\V1\Hardware\BuilderCompatibilityController;
 use App\Http\Controllers\Api\V1\Hardware\BuilderReportController;
 use App\Http\Controllers\Api\V1\Hardware\HardwareExplorerController;
+use App\Http\Controllers\Api\V1\Hardware\LaptopCatalogController;
+use App\Http\Controllers\Api\V1\Hardware\SoftwareController;
 use App\Http\Controllers\Api\V1\Hardware\UserBuildController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\HomeController;
@@ -65,6 +67,15 @@ Route::prefix('v1')->group(function () {
         Route::get('/{type}/{slug}', [HardwareExplorerController::class, 'show'])->name('api.v1.hardware.show');
     });
 
+    // Laptops & Mobile Catalog
+    Route::prefix('laptops')->group(function () {
+        Route::get('/', [LaptopCatalogController::class, 'index'])->name('api.v1.laptops.index');
+        Route::get('/{slug}', [LaptopCatalogController::class, 'show'])->name('api.v1.laptops.show');
+    });
+
+    // Software Catalog ('Can I Run It?')
+    Route::get('/software', [SoftwareController::class, 'index'])->name('api.v1.software.index');
+
     // Cart Routes (Public for guest / authenticated)
     Route::get('/cart', [CartController::class, 'index'])->name('api.v1.cart.index');
     Route::post('/cart/items', [CartController::class, 'addItem'])->name('api.v1.cart.items.add');
@@ -87,8 +98,10 @@ Route::prefix('v1')->group(function () {
             ->middleware('throttle:builder-report')
             ->name('api.v1.builder.report');
         Route::get('/reports/{share_token}', [BuilderReportController::class, 'showByShareToken'])->name('api.v1.builder.reports.share');
+        Route::get('/reports/{share_token}/export', [BuilderReportController::class, 'export'])->name('api.v1.builder.reports.export');
         Route::post('/compare', [BuilderReportController::class, 'compare'])->name('api.v1.builder.compare');
         Route::post('/upgrades', [BuilderReportController::class, 'upgrades'])->name('api.v1.builder.upgrades');
+        Route::post('/can-i-run', [SoftwareController::class, 'canIRun'])->name('api.v1.builder.can-i-run');
         Route::post('/validate', [PcBuilderController::class, 'validateBuild'])->name('api.v1.builder.validate');
         Route::post('/save', [PcBuilderController::class, 'saveBuild'])->name('api.v1.builder.save');
         Route::get('/rig/{code}', [PcBuilderController::class, 'show'])->name('api.v1.builder.show');

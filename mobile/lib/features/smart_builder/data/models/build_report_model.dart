@@ -312,10 +312,12 @@ class BuildReportModel extends BuildReportEntity {
     super.shareToken,
     super.buildName,
     super.buildKind,
+    super.laptopExtras,
   });
 
   factory BuildReportModel.fromJson(Map<String, dynamic> json) {
     final buildInfo = _asMap(json['build']);
+    final laptopExtrasRaw = _asMap(json['laptop_extras']);
     final componentsRaw =
         json['components'] is List ? json['components'] as List : const [];
     final workloadsRaw =
@@ -350,6 +352,7 @@ class BuildReportModel extends BuildReportEntity {
       shareToken: buildInfo['share_token']?.toString(),
       buildName: buildInfo['name']?.toString(),
       buildKind: buildInfo['kind']?.toString(),
+      laptopExtras: laptopExtrasRaw.isNotEmpty ? laptopExtrasRaw : null,
     );
   }
 }

@@ -20,7 +20,9 @@ import '../../features/catalog/presentation/screens/product_details_screen.dart'
 import '../../features/hardware_explorer/presentation/pages/hardware_detail_page.dart';
 import '../../features/hardware_explorer/presentation/pages/hardware_explorer_page.dart';
 import '../../features/smart_builder/presentation/pages/build_report_page.dart';
+import '../../features/smart_builder/presentation/pages/can_i_run_it_page.dart';
 import '../../features/smart_builder/presentation/pages/compare_builds_page.dart';
+import '../../features/smart_builder/presentation/pages/laptop_finder_page.dart';
 import '../../features/smart_builder/presentation/pages/smart_builder_page.dart';
 import '../../features/home/presentation/screens/home_screen.dart';
 import '../../features/nexus/chat/domain/entities/conversation_entity.dart';
@@ -156,13 +158,43 @@ class AppRouter {
           final componentIds = rawIds is List
               ? rawIds.whereType<int>().toList()
               : const <int>[];
+          final laptopConfigurationId =
+              extra['laptopConfigurationId'] as int?;
           final workloadCode = extra['workloadCode'] as String?;
           final shareToken = state.uri.queryParameters['share_token'] ??
               (extra['shareToken'] as String?);
           return BuildReportPage(
             componentIds: componentIds,
+            laptopConfigurationId: laptopConfigurationId,
             workloadCode: workloadCode,
             shareToken: shareToken,
+          );
+        },
+      ),
+      GoRoute(
+        path: '/laptop-finder',
+        builder: (context, state) {
+          final category = state.uri.queryParameters['category'];
+          return LaptopFinderPage(initialCategory: category);
+        },
+      ),
+      GoRoute(
+        path: '/can-i-run',
+        builder: (context, state) {
+          final extra = state.extra is Map
+              ? Map<String, dynamic>.from(state.extra as Map)
+              : const <String, dynamic>{};
+          final rawIds = extra['componentIds'];
+          final componentIds = rawIds is List
+              ? rawIds.whereType<int>().toList()
+              : const <int>[];
+          final laptopConfigurationId =
+              extra['laptopConfigurationId'] as int?;
+          final targetLabel = extra['targetLabel'] as String?;
+          return CanIRunItPage(
+            componentIds: componentIds,
+            laptopConfigurationId: laptopConfigurationId,
+            targetLabel: targetLabel,
           );
         },
       ),

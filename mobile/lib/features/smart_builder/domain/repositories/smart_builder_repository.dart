@@ -1,8 +1,10 @@
 import '../../../hardware_explorer/domain/entities/hardware_component_entity.dart';
 import '../entities/build_comparison_entity.dart';
 import '../entities/build_report_entity.dart';
+import '../entities/laptop_entity.dart';
 import '../entities/saved_user_build_entity.dart';
 import '../entities/smart_compatibility_entity.dart';
+import '../entities/software_compatibility_entity.dart';
 
 abstract class SmartBuilderRepository {
   Future<PaginatedHardwareComponentsEntity> getCompatibleComponents({
@@ -20,6 +22,7 @@ abstract class SmartBuilderRepository {
 
   Future<BuildReportEntity> generateReport({
     required List<int> componentIds,
+    int? laptopConfigurationId,
     String? workloadCode,
     String locale = 'en',
     bool forceRefresh = false,
@@ -55,4 +58,31 @@ abstract class SmartBuilderRepository {
   });
 
   Future<void> deleteBuild({required int buildId});
+
+  Future<PaginatedLaptopsEntity> getLaptops({
+    String? category,
+    int? ramGb,
+    int? minRefreshHz,
+    double? maxWeightKg,
+    String? searchQuery,
+    int? manufacturerId,
+    String? cursor,
+    int limit = 20,
+  });
+
+  Future<LaptopModelEntity> getLaptopDetail({required String slug});
+
+  Future<PaginatedSoftwareTitlesEntity> getSoftwareTitles({
+    String? kind,
+    String? searchQuery,
+    String? cursor,
+    int limit = 20,
+  });
+
+  Future<CanIRunResultEntity> checkCanIRun({
+    List<int> componentIds = const [],
+    int? laptopConfigurationId,
+    int? softwareId,
+    String? searchQuery,
+  });
 }

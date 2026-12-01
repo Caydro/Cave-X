@@ -61,8 +61,10 @@ import '../../features/hardware_explorer/domain/repositories/hardware_explorer_r
 import '../../features/smart_builder/data/datasources/smart_builder_remote_datasource.dart';
 import '../../features/smart_builder/data/repositories/smart_builder_repository_impl.dart';
 import '../../features/smart_builder/domain/repositories/smart_builder_repository.dart';
+import '../../features/smart_builder/presentation/cubit/can_i_run_it_cubit.dart';
 import '../../features/smart_builder/presentation/cubit/compare_builds_cubit.dart';
 import '../../features/smart_builder/presentation/cubit/compatible_picker_cubit.dart';
+import '../../features/smart_builder/presentation/cubit/laptop_finder_cubit.dart';
 import '../../features/smart_builder/presentation/cubit/report_cubit.dart';
 import '../../features/smart_builder/presentation/cubit/smart_builder_cubit.dart';
 import '../../features/hardware_explorer/presentation/cubit/hardware_detail_cubit.dart';
@@ -294,5 +296,11 @@ Future<void> initDependencies() async {
   );
   sl.registerFactory<CompareBuildsCubit>(
     () => CompareBuildsCubit(repository: sl<SmartBuilderRepository>()),
+  );
+  sl.registerFactory<LaptopFinderCubit>(
+    () => LaptopFinderCubit(repository: sl<SmartBuilderRepository>()),
+  );
+  sl.registerFactory<CanIRunItCubit>(
+    () => CanIRunItCubit(repository: sl<SmartBuilderRepository>()),
   );
 }

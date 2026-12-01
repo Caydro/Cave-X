@@ -2,8 +2,10 @@ import 'package:cave_x/core/network/api_client.dart';
 import '../../../hardware_explorer/data/models/hardware_component_model.dart';
 import '../models/build_comparison_model.dart';
 import '../models/build_report_model.dart';
+import '../models/laptop_model.dart';
 import '../models/saved_user_build_model.dart';
 import '../models/smart_compatibility_model.dart';
+import '../models/software_compatibility_model.dart';
 
 abstract class SmartBuilderRemoteDataSource {
   Future<PaginatedHardwareComponentsModel> getCompatibleComponents({
@@ -21,6 +23,7 @@ abstract class SmartBuilderRemoteDataSource {
 
   Future<BuildReportModel> generateReport({
     required List<int> componentIds,
+    int? laptopConfigurationId,
     String? workloadCode,
     String locale = 'en',
     bool forceRefresh = false,
@@ -56,6 +59,33 @@ abstract class SmartBuilderRemoteDataSource {
   });
 
   Future<void> deleteBuild({required int buildId});
+
+  Future<PaginatedLaptopsModel> getLaptops({
+    String? category,
+    int? ramGb,
+    int? minRefreshHz,
+    double? maxWeightKg,
+    String? searchQuery,
+    int? manufacturerId,
+    String? cursor,
+    int limit = 20,
+  });
+
+  Future<LaptopModelModel> getLaptopDetail({required String slug});
+
+  Future<PaginatedSoftwareTitlesModel> getSoftwareTitles({
+    String? kind,
+    String? searchQuery,
+    String? cursor,
+    int limit = 20,
+  });
+
+  Future<CanIRunResultModel> checkCanIRun({
+    List<int> componentIds = const [],
+    int? laptopConfigurationId,
+    int? softwareId,
+    String? searchQuery,
+  });
 }
 
 class SmartBuilderRemoteDataSourceImpl implements SmartBuilderRemoteDataSource {
@@ -115,6 +145,7 @@ class SmartBuilderRemoteDataSourceImpl implements SmartBuilderRemoteDataSource {
   @override
   Future<BuildReportModel> generateReport({
     required List<int> componentIds,
+    int? laptopConfigurationId,
     String? workloadCode,
     String locale = 'en',
     bool forceRefresh = false,
@@ -122,7 +153,9 @@ class SmartBuilderRemoteDataSourceImpl implements SmartBuilderRemoteDataSource {
     final response = await apiClient.post<Map<String, dynamic>>(
       'builder/report',
       data: {
-        'component_ids': componentIds,
+        if (componentIds.isNotEmpty) 'component_ids': componentIds,
+        if (laptopConfigurationId != null)
+          'laptop_configuration_id': laptopConfigurationId,
         if (workloadCode != null && workloadCode.isNotEmpty)
           'workload_code': workloadCode,
         'locale': locale,
@@ -222,5 +255,93 @@ class SmartBuilderRemoteDataSourceImpl implements SmartBuilderRemoteDataSource {
   @override
   Future<void> deleteBuild({required int buildId}) async {
     await apiClient.delete<Map<String, dynamic>>('builds/$buildId');
+  }
+
+  @override
+  Future<PaginatedLaptopsModel> getLaptops({
+    String? category,
+    int? ramGb,
+    int? minRefreshHz,
+    double? maxWeightKg,
+    String? searchQuery,
+    int? manufacturerId,
+    String? cursor,
+    int limit = 20,
+  }) async {
+    final queryParams = <String, dynamic>{
+      'limit': limit,
+      if (category != null && category.isNotEmpty) 'category': category,
+      if (ramGb != null) 'ram_gb': ramGb,
+      if (minRefreshHz != null) 'min_refresh_hz': minRefreshHz,
+      if (maxWeightKg != null) 'max_weight_kg': maxWeightKg,
+      if (searchQuery != null && searchQuery.trim().isNotEmpty)
+        'search': searchQuery.trim(),
+      if (manufacturerId != null) 'manufacturer_id': manufacturerId,
+      if (cursor != null && cursor.isNotEmpty) 'cursor': cursor,
+    };
+
+    final response = await apiClient.get<Map<String, dynamic>>(
+      'laptops',
+      queryParameters: queryParams,
+    );
+
+    return PaginatedLaptopsModel.fromJson(
+      response.data ?? const <String, dynamic>{},
+    );
+  }
+
+  @override
+  Future<LaptopModelModel> getLaptopDetail({required String slug}) async {
+    final response = await apiClient.get<Map<String, dynamic>>('laptops/$slug');
+    return LaptopModelModel.fromJson(_extractDataMap(response.data));
+  }
+
+  @override
+  Future<PaginatedSoftwareTitlesModel> getSoftwareTitles({
+    String? kind,
+    String? searchQuery,
+    String? cursor,
+    int limit = 20,
+  }) async {
+    final queryParams = <String, dynamic>{
+      'limit': limit,
+      if (kind != null && kind.isNotEmpty) 'kind': kind,
+      if (searchQuery != null && searchQuery.trim().isNotEmpty)
+        'search': searchQuery.trim(),
+      if (cursor != null && cursor.isNotEmpty) 'cursor': cursor,
+    };
+
+    final response = await apiClient.get<Map<String, dynamic>>(
+      'software',
+      queryParameters: queryParams,
+    );
+
+    return PaginatedSoftwareTitlesModel.fromJson(
+      response.data ?? const <String, dynamic>{},
+    );
+  }
+
+  @override
+  Future<CanIRunResultModel> checkCanIRun({
+    List<int> componentIds = const [],
+    int? laptopConfigurationId,
+    int? softwareId,
+    String? searchQuery,
+  }) async {
+    final response = await apiClient.post<Map<String, dynamic>>(
+      'builder/can-i-run',
+      data: {
+        if (componentIds.isNotEmpty) 'component_ids': componentIds,
+        if (laptopConfigurationId != null)
+          'laptop_configuration_id': laptopConfigurationId,
+        if (softwareId != null) 'software_id': softwareId,
+        if (searchQuery != null && searchQuery.trim().isNotEmpty)
+          'search': searchQuery.trim(),
+      },
+    );
+
+    return CanIRunResultModel.fromJson(
+      response.data ?? const <String, dynamic>{},
+    );
   }
 }

@@ -338,6 +338,7 @@ class BuildReportEntity extends Equatable {
   final String? shareToken;
   final String? buildName;
   final String? buildKind;
+  final Map<String, dynamic>? laptopExtras;
 
   const BuildReportEntity({
     required this.meta,
@@ -352,6 +353,7 @@ class BuildReportEntity extends Equatable {
     this.shareToken,
     this.buildName,
     this.buildKind,
+    this.laptopExtras,
   });
 
   @override
@@ -368,5 +370,6 @@ class BuildReportEntity extends Equatable {
         shareToken,
         buildName,
         buildKind,
+        laptopExtras,
       ];
 }

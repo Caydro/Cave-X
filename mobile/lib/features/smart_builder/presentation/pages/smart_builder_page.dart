@@ -66,6 +66,25 @@ class _SmartBuilderView extends StatelessWidget {
             ),
             actions: [
               IconButton(
+                tooltip: 'Laptop Finder',
+                icon: const Icon(Icons.laptop_mac,
+                    color: AppColors.primaryCyan),
+                onPressed: () => context.push('/laptop-finder'),
+              ),
+              IconButton(
+                tooltip: 'Can I Run It?',
+                icon: const Icon(Icons.videogame_asset_outlined,
+                    color: AppColors.primaryCyan),
+                onPressed: () {
+                  context.push(
+                    '/can-i-run',
+                    extra: {
+                      'componentIds': state.selectedComponentIds,
+                    },
+                  );
+                },
+              ),
+              IconButton(
                 tooltip: 'Compare Builds',
                 icon: const Icon(Icons.compare_arrows,
                     color: AppColors.primaryCyan),

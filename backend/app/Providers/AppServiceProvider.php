@@ -8,6 +8,7 @@ use App\Models\NexusMeetup;
 use App\Modules\HardwareCatalog\Contracts\HardwareSearchInterface;
 use App\Modules\HardwareCatalog\Models\HardwareComponent;
 use App\Modules\HardwareCatalog\Observers\HardwareComponentObserver;
+use App\Modules\HardwareCatalog\Search\MeilisearchDriver;
 use App\Modules\HardwareCatalog\Search\MysqlFullTextSearchDriver;
 use App\Modules\Reports\Models\UserBuild;
 use App\Policies\NexusConversationPolicy;
@@ -27,7 +28,13 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        $this->app->bind(HardwareSearchInterface::class, MysqlFullTextSearchDriver::class);
+        $this->app->bind(HardwareSearchInterface::class, function ($app) {
+            $driver = config('hkb.search_driver', 'mysql');
+
+            return $driver === 'meilisearch'
+                ? $app->make(MeilisearchDriver::class)
+                : $app->make(MysqlFullTextSearchDriver::class);
+        });
     }
 
     /**
