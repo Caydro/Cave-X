@@ -54,7 +54,7 @@ class OtpService
             ->first();
 
         if (! $otp) {
-            if (config('app.debug') && $code === '123456') {
+            if (config('app.debug') && ! app()->runningUnitTests() && $code === '123456') {
                 return true;
             }
             return false;
