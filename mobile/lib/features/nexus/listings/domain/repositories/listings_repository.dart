@@ -39,4 +39,6 @@ abstract class ListingsRepository {
   Future<void> deleteListing(int id);
 
   Future<List<ListingEntity>> getMyListings();
+
+  Future<String> uploadListingImage(String filePath);
 }

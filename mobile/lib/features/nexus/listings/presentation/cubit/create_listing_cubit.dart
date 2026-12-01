@@ -43,6 +43,22 @@ class CreateListingCubit extends Cubit<CreateListingState> {
   CreateListingCubit({required this.repository})
       : super(const CreateListingInitial());
 
+  Future<String?> uploadImage(String filePath) async {
+    try {
+      final url = await repository.uploadListingImage(filePath);
+      return url.isNotEmpty ? url : null;
+    } on NetworkException catch (e) {
+      if (!isClosed) emit(CreateListingError(e.message));
+      return null;
+    } on ServerException catch (e) {
+      if (!isClosed) emit(CreateListingError(e.message));
+      return null;
+    } catch (e) {
+      if (!isClosed) emit(CreateListingError('Failed to upload image: $e'));
+      return null;
+    }
+  }
+
   Future<void> submitListing({
     required String title,
     required String description,

@@ -90,4 +90,9 @@ class ListingsRepositoryImpl implements ListingsRepository {
   Future<List<ListingEntity>> getMyListings() {
     return remoteDataSource.getMyListings();
   }
+
+  @override
+  Future<String> uploadListingImage(String filePath) {
+    return remoteDataSource.uploadListingImage(filePath);
+  }
 }

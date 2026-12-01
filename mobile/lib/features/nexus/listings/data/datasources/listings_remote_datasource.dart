@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:cave_x/core/network/api_client.dart';
 
 import '../../domain/entities/listing_entity.dart';
@@ -42,6 +43,8 @@ abstract class ListingsRemoteDataSource {
   Future<void> deleteListing(int id);
 
   Future<List<ListingModel>> getMyListings();
+
+  Future<String> uploadListingImage(String filePath);
 }
 
 class ListingsRemoteDataSourceImpl implements ListingsRemoteDataSource {
@@ -172,5 +175,19 @@ class ListingsRemoteDataSourceImpl implements ListingsRemoteDataSource {
         .whereType<Map<String, dynamic>>()
         .map(ListingModel.fromJson)
         .toList();
+  }
+
+  @override
+  Future<String> uploadListingImage(String filePath) async {
+    final formData = FormData.fromMap({
+      'image': await MultipartFile.fromFile(filePath),
+    });
+    final response = await apiClient.dio.post<Map<String, dynamic>>(
+      'nexus/upload-image',
+      data: formData,
+      options: Options(contentType: 'multipart/form-data'),
+    );
+    final data = _extractDataMap(response.data);
+    return data['url']?.toString() ?? '';
   }
 }

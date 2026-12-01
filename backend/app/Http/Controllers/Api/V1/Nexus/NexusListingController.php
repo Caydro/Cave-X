@@ -72,6 +72,25 @@ class NexusListingController extends Controller
         );
     }
 
+    public function uploadImage(Request $request): JsonResponse
+    {
+        $request->validate([
+            'image' => ['required', 'image', 'mimes:jpeg,png,jpg,webp', 'max:5120'],
+        ]);
+
+        $path = $request->file('image')->store('nexus/listings', 'public');
+        $url = rtrim($request->getSchemeAndHttpHost(), '/').'/storage/'.$path;
+
+        return ApiResponse::success(
+            [
+                'url' => $url,
+                'path' => $path,
+            ],
+            'Image uploaded successfully.',
+            201
+        );
+    }
+
     public function store(StoreListingRequest $request): JsonResponse
     {
         $listing = $this->listingService->create($request->user(), $request->validated());

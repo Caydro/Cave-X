@@ -176,6 +176,8 @@ Route::prefix('v1')->group(function () {
             Route::post('/conversations/{conversation}/messages', [NexusMessageController::class, 'store'])
                 ->middleware('throttle:nexus-messages')
                 ->name('api.v1.nexus.messages.store');
+
+            Route::post('/upload-image', [NexusListingController::class, 'uploadImage'])->name('api.v1.nexus.upload-image');
         });
 
         // Device Push Tokens
