@@ -9,9 +9,11 @@ use App\Modules\HardwareCatalog\Contracts\HardwareSearchInterface;
 use App\Modules\HardwareCatalog\Models\HardwareComponent;
 use App\Modules\HardwareCatalog\Observers\HardwareComponentObserver;
 use App\Modules\HardwareCatalog\Search\MysqlFullTextSearchDriver;
+use App\Modules\Reports\Models\UserBuild;
 use App\Policies\NexusConversationPolicy;
 use App\Policies\NexusDealPolicy;
 use App\Policies\NexusMeetupPolicy;
+use App\Policies\UserBuildPolicy;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -36,6 +38,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(NexusConversation::class, NexusConversationPolicy::class);
         Gate::policy(NexusDeal::class, NexusDealPolicy::class);
         Gate::policy(NexusMeetup::class, NexusMeetupPolicy::class);
+        Gate::policy(UserBuild::class, UserBuildPolicy::class);
 
         RateLimiter::for('nexus-messages', function (Request $request) {
             return Limit::perMinute(30)->by($request->user()?->id ?: $request->ip());

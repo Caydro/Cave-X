@@ -10,7 +10,9 @@ use App\Http\Controllers\Api\V1\CheckoutController;
 use App\Http\Controllers\Api\V1\CompareController;
 use App\Http\Controllers\Api\V1\DeviceTokenController;
 use App\Http\Controllers\Api\V1\Hardware\BuilderCompatibilityController;
+use App\Http\Controllers\Api\V1\Hardware\BuilderReportController;
 use App\Http\Controllers\Api\V1\Hardware\HardwareExplorerController;
+use App\Http\Controllers\Api\V1\Hardware\UserBuildController;
 use App\Http\Controllers\Api\V1\HealthController;
 use App\Http\Controllers\Api\V1\HomeController;
 use App\Http\Controllers\Api\V1\Nexus\NexusConversationController;
@@ -81,6 +83,10 @@ Route::prefix('v1')->group(function () {
         Route::get('/components', [PcBuilderController::class, 'components'])->name('api.v1.builder.components');
         Route::get('/components/{type}', [BuilderCompatibilityController::class, 'components'])->name('api.v1.builder.components.by-type');
         Route::post('/check', [BuilderCompatibilityController::class, 'check'])->name('api.v1.builder.check');
+        Route::post('/report', [BuilderReportController::class, 'report'])->name('api.v1.builder.report');
+        Route::get('/reports/{share_token}', [BuilderReportController::class, 'showByShareToken'])->name('api.v1.builder.reports.share');
+        Route::post('/compare', [BuilderReportController::class, 'compare'])->name('api.v1.builder.compare');
+        Route::post('/upgrades', [BuilderReportController::class, 'upgrades'])->name('api.v1.builder.upgrades');
         Route::post('/validate', [PcBuilderController::class, 'validateBuild'])->name('api.v1.builder.validate');
         Route::post('/save', [PcBuilderController::class, 'saveBuild'])->name('api.v1.builder.save');
         Route::get('/rig/{code}', [PcBuilderController::class, 'show'])->name('api.v1.builder.show');
@@ -138,6 +144,13 @@ Route::prefix('v1')->group(function () {
 
         // Saved PC Builds
         Route::get('/builder/saved', [PcBuilderController::class, 'savedBuilds'])->name('api.v1.builder.saved');
+
+        // User Builds (HKB v2)
+        Route::get('/builds', [UserBuildController::class, 'index'])->name('api.v1.builds.index');
+        Route::post('/builds', [UserBuildController::class, 'store'])->name('api.v1.builds.store');
+        Route::get('/builds/{build}', [UserBuildController::class, 'show'])->name('api.v1.builds.show');
+        Route::put('/builds/{build}', [UserBuildController::class, 'update'])->name('api.v1.builds.update');
+        Route::delete('/builds/{build}', [UserBuildController::class, 'destroy'])->name('api.v1.builds.destroy');
 
         // Nexus P2P Marketplace (Authenticated)
         Route::prefix('nexus')->group(function () {
