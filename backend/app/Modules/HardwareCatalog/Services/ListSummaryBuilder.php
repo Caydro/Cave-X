@@ -22,6 +22,14 @@ class ListSummaryBuilder
     private const HEADLINE_METRIC_PRIORITY = [
         'overall',
         'gaming',
+        'cpu_multi',
+        'cpu_single',
+        'gpu_raster_1440',
+        'gpu_raster_1080',
+        'ram_bandwidth',
+        'ram_capacity',
+        'storage_seq',
+        'storage_random',
         'single_core',
         'multi_core',
     ];
